@@ -1,53 +1,62 @@
-# Bastian. — landing + dossier (V3 · Final Release)
+# Bastian. — landing + portafolio + dossier (V4 · Final Creative Release)
 
-Sitio comercial, dossier PDF y piezas PNG (1080 × 1350) de Sebastián Rojas, alias Bastian, estudio creativo independiente en Lima.
+Sitio personal, portafolio por sectores, dossier PDF y piezas PNG (1080 × 1350) de Sebastián Rojas (Bastian), realizador audiovisual y editor de video en Lima.
 Hecho con Next.js 16, Tailwind CSS 4 y TypeScript. Es una app independiente dentro de la carpeta `bastian/`.
 
-Todo lee de **una sola fuente de datos**: `src/data/site.ts`.
+Todo sale de **una sola fuente de datos**: `src/data/site.ts`.
 
 ## Rutas
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Landing (link de la bio de Instagram) |
-| `/dossier` | Estudio de descargas: Dossier (7 págs.) con o sin precios, o el set Instagram (5 PNG). PNG por página, ZIP, PDF o Compartir en el móvil |
+| `/` | Landing de 5 secciones (link de la bio de Instagram) |
+| `/trabajos` | Portafolio completo: showreel, 7 sectores, resultados, 29 proyectos y 3 sesiones en vivo |
+| `/trabajos?sector=automotriz` | El portafolio filtrado por un sector. El filtro va en la URL, así que se puede compartir y funciona sin JavaScript |
+| `/dossier` | Estudio de descargas: Dossier (5 págs., o 4 sin tarifario) o el set Instagram (3 piezas + tarifario). PNG, ZIP, PDF o Compartir en el móvil |
 | `/dossier/print?set=dossier&v=precios` | Páginas a tamaño real para el script de exportación. `set` = `dossier` o `instagram`; `v` = `precios` o `sin-precios` |
 | `/dossier/print?og=1` | Imagen Open Graph de 1200 × 630 |
 
-Orden de la landing: Hero (montaje de video) · Showreel · Selected Work + archivo de 29 proyectos + música y eventos · Experiencia · Casos · Marcas · Divisiones · Método · Planes + FAQ · Video de cortesía · Contacto.
+Slugs de sector: `automotriz`, `fitness-y-deportes`, `gastronomia`, `creadores-y-medios`, `producto-y-publicidad`, `lifestyle-y-experiencias`, `eventos-y-musica`. Un slug que no existe muestra todo el portafolio.
+
+## La landing
+
+1. **Hola, soy Bastian.** Composición tipográfica con el espacio del retrato listo, eslogan, presentación, CTA "Conoce mi trabajo" y cifras.
+2. **Mi universo creativo.** 7 sectores en collage con frames reales. Cada uno enlaza a `/trabajos?sector=…`.
+3. **Lo que puedo hacer por tu marca.** 4 servicios y una línea discreta de marcas y agencias.
+4. **Trabajemos juntos.** Starter, Growth y Pro; desplegables con Premium, Elite y Custom, y con detalles y condiciones.
+5. **Contacto.** "Agendar una reunión" abre WhatsApp con el mensaje listo. Debajo: Instagram, WhatsApp, correo, dossier PDF y portafolio.
+
+El showreel, la galería completa, los resultados y las sesiones en vivo se trasladaron a `/trabajos`.
 
 ## Arquitectura
 
 - Todo el HTML se genera en el servidor y se lee sin JavaScript.
-- Toda la interacción está en **un solo script sin dependencias**, `src/lib/enhance.ts`, que se activa con atributos `data-*`:
+- La interacción está en **un solo script sin dependencias**, `src/lib/enhance.ts` (lo ejecuta `Enhance.tsx`), y se activa con atributos `data-*`:
   - `data-reveal`: animaciones de entrada.
-  - `video[data-hero]`: loops del hero. Solo cargan los visibles, y no cargan con "reducir movimiento" ni con ahorro de datos.
-  - `data-play`: abre el reproductor (`<dialog id="player">`), con flechas, swipe y Esc.
-  - `data-preview`: vista previa al pasar el cursor (escritorio).
-  - `data-filter` / `data-cat`: filtros del archivo.
-  - `data-reel-*`: reproductor del showreel.
-- `Enhance.tsx` lo ejecuta en el sitio. El mismo archivo se transpila para la versión HTML de un solo archivo.
+  - `data-nav`: cambio de la barra al hacer scroll.
+  - `data-play`: abre el reproductor (`<dialog id="player">`). Funciona con video propio o YouTube (`data-yt`), con flechas, swipe y Esc dentro de cada `data-collection`.
+  - `data-preview`: vista previa al pasar el cursor (solo escritorio).
 - Las animaciones solo se activan si existe la clase `motion` en `<html>`, que pone el script. Si el script falla, el contenido se ve igual.
+- El grano es un `div.grain` fijo con ruido SVG, al 4,5 % y sin modos de fusión, para que el scroll en el móvil no se resienta. El dossier usa su propio grano, que aparece en los PNG y no en el PDF, así el PDF se mantiene liviano y vectorial.
 
 ## Editar contenido: `src/data/site.ts`
 
 | Qué | Dónde |
 | --- | --- |
-| Nombre, eslogan, bio | `profile` |
-| **Foto real** | `profile.photo`. Hoy está vacío y la sección Experiencia se muestra sin foto. Pon `"/img/bastian.jpg"` (JPG 4:5) y aparece sola |
+| Nombre, saludo, eslogan, presentación | `profile` |
+| **Foto real** | `profile.photo`. Hoy está vacío y el hero muestra la tarjeta tipográfica "B." en su lugar. Pon `"/img/bastian.jpg"` (JPG 4:5) y aparece en el hero, el dossier y la imagen OG |
 | WhatsApp, Instagram, correo | `contact` |
-| Reunión | `meeting.meetingUrl`. Mientras esté vacío, "Agendar" abre WhatsApp con un mensaje prellenado |
+| Reunión | `meeting`. Mientras `meetingUrl` esté vacío, "Agendar una reunión" abre WhatsApp con `meeting.message` |
 | Cifras | `stats` |
-| Proyectos | `projects`. Cada uno necesita `public/work/<id>.jpg`. `role` vacío = no se publica la participación. `via` = agencia |
-| Destacados | `featuredIds` (8 ids, en orden) |
-| Loops del hero | `heroLoops`. Archivos `public/video/hero-*.mp4`: 540 × 960, unos 8 s, sin audio y por debajo de 1 MB |
-| Showreel | `showreel`. `music` vacío = mudo. Pon música solo si tiene licencia |
-| Casos | `cases`. Hay un campo `link` para el post original |
-| Marcas y agencias | `brands` (`via` = a través de agencia; `logo` opcional) y `agencies` |
-| Divisiones | `divisions`. AI Creative Lab queda como "capacidad en desarrollo" hasta tener una pieza real |
-| Planes | `plans`. Los 3 primeros son los principales; Premium y Elite van en "Mayor volumen" |
-| Condiciones | `terms`. **Solo se publican las que tengan `confirmed: true`** (medios de pago, cancelación, derechos de uso) |
-| Dominio | `siteUrl`. Activa el canonical y el enlace del video de Sun Warriors en el PDF |
+| Sectores | `sectors`: slug, nombre, marcas y 3 frames para el collage |
+| Proyectos | `projects`. `category` = nombre del sector. Cada uno necesita `public/work/<id>.jpg`. `role` vacío = no se publica la participación. `via` = agencia |
+| Resultados | `results`. El campo `link` sirve para enlazar el post original |
+| Servicios | `services`. Creatividad con IA aparece como "En desarrollo" |
+| Marcas extra y agencias | `moreBrands`, `agencies`, `viaAgency` (las marcas trabajadas a través de agencia llevan *) |
+| Planes | `mainPlans`, `volumePlans`, `customPlan`, `included`, `conditions` |
+| Condiciones comerciales | `terms`. **Solo se publican las que tengan `confirmed: true`**. Hoy solo el pago 50 % / 50 % |
+| Contacto final | `closing`, `courtesy` |
+| Dominio | `siteUrl`. Lo usan el canonical y los enlaces absolutos del PDF |
 
 Los colores y la tipografía están en `src/app/globals.css` (`@theme`).
 
@@ -61,16 +70,16 @@ npm run export:dossier                # terminal 2 (Playwright + Chromium)
 Genera dentro de `public/`:
 
 ```
-dossier/bastian-dossier.pdf                 7 págs., con precios
-dossier/bastian-dossier-sin-precios.pdf     7 págs., sin precios
+dossier/bastian-dossier.pdf                 5 págs.: quién soy, sectores, servicios, tarifario, contacto
+dossier/bastian-dossier-sin-precios.pdf     4 págs. (sin tarifario)
 dossier/paginas/con-precios|sin-precios/NN-nombre.png
-dossier/instagram/01-identidad … 05-tarifario.png   (4 piezas sin precios + tarifario)
+dossier/instagram/01-quien-soy, 02-sectores, 03-contacto, 04-tarifario.png
 dossier/bastian-instagram.zip
 og.jpg
 ```
 
-El script falla si algo no cuadra: tamaño de 1080 × 1350, número de páginas, o un elemento que se sale de la página o choca con el pie.
-El PDF mantiene el texto seleccionable y los enlaces activos.
+El script falla si algo no cuadra: tamaño de 1080 × 1350, número de páginas, o un elemento que se sale de la página.
+El PDF mantiene el texto seleccionable y los enlaces activos (portafolio, cada sector, WhatsApp, Instagram y correo).
 Exporta siempre contra el build de producción: `next dev` añade su indicador a las capturas.
 
 ## Desarrollo
@@ -83,11 +92,11 @@ npm run dev
 ## Despliegue en Vercel
 
 En producción: **https://bastian-studio.vercel.app**. El proyecto de Vercel es `bastian-studio`, con Root Directory `bastian` y framework Next.js; no necesita variables de entorno.
+`bastian/vercel.json` evita heredar el cron del `vercel.json` de la raíz del repositorio.
 Para actualizar: edita `site.ts`, ejecuta `npm run export:dossier`, haz commit y push, y vuelve a desplegar.
 
-## Versión HTML de un solo archivo
+## Versión anterior
 
-`entregables/bastian-landing.html` es la landing completa en un solo archivo, que se abre con doble clic.
-Lleva incrustados las imágenes, las fuentes, los loops del hero, el showreel, el video de Sun Warriors y el PDF. Los demás videos se cargan desde el portafolio, así que necesita internet.
+`entregables/bastian-landing.html` es la landing V3 en un solo archivo. Se conserva como archivo y no se actualizó a V4.
 
 Lo pendiente está en `PENDIENTES.md`.

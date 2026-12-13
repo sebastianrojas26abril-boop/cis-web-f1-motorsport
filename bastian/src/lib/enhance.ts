@@ -2,19 +2,16 @@
    enhance.ts — toda la interacción de la landing, en DOM puro.
 
    La página se renderiza completa en el servidor (funciona sin JS);
-   este script solo añade movimiento, video y reproductor. No importa
+   este script solo añade movimiento y el reproductor (nada se reproduce solo). No importa
    nada: el mismo código se incrusta en la versión HTML de un archivo.
 
    Contrato (atributos data-*):
-   [data-reveal] [data-line]   entrada al hacer scroll (clase .in)
+   [data-reveal]               entrada al hacer scroll (clase .in)
    [data-nav]                  barra superior (data-scrolled)
-   video[data-hero][data-src]  loops del hero (solo los visibles)
    [data-play]                 abre el reproductor: data-video | data-yt,
                                data-poster, data-title, data-meta
    [data-collection]           grupo para anterior / siguiente
-   [data-preview]              vista previa al pasar el cursor
-   [data-filters] [data-cat]   filtros del archivo
-   [data-reel]                 reproductor del showreel
+   [data-preview]              vista previa al pasar el cursor (escritorio)
    ============================================================ */
 
 export function enhance(): () => void {
@@ -22,8 +19,6 @@ export function enhance(): () => void {
   const root = d.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  const saveData = !!(conn && conn.saveData);
   const offs: Array<() => void> = [];
   const on = (el: EventTarget, ev: string, fn: (e: Event) => void, opts?: AddEventListenerOptions) => {
     el.addEventListener(ev, fn, opts);
@@ -47,7 +42,7 @@ export function enhance(): () => void {
         }),
       { rootMargin: "0px 0px -8% 0px" },
     );
-    all("[data-reveal],[data-line]").forEach((el) => io.observe(el));
+    all("[data-reveal]").forEach((el) => io.observe(el));
     offs.push(() => io.disconnect());
   }
 
@@ -57,26 +52,6 @@ export function enhance(): () => void {
     const f = () => nav.toggleAttribute("data-scrolled", window.scrollY > 24);
     f();
     on(window, "scroll", f, { passive: true });
-  }
-
-  /* ---------- Loops del hero ---------- */
-  const heroVideos = all<HTMLVideoElement>("video[data-hero]");
-  if (!reduce && !saveData && heroVideos.length) {
-    const active = heroVideos.filter(visible);
-    active.forEach((v) => {
-      v.muted = true;
-      v.src = v.dataset.src || "";
-      v.addEventListener("playing", () => v.setAttribute("data-on", ""), { once: true });
-      v.play().catch(() => {});
-    });
-    const hero = heroVideos[0].closest("section");
-    if (hero && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(([e]) =>
-        active.forEach((v) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())),
-      );
-      io.observe(hero);
-      offs.push(() => io.disconnect());
-    }
   }
 
   /* ---------- Reproductor inmersivo ---------- */
@@ -187,62 +162,6 @@ export function enhance(): () => void {
       });
     });
   }
-
-  /* ---------- Filtros del archivo ---------- */
-  all("[data-filters]").forEach((bar) => {
-    const scope = bar.closest("[data-archive]") || d;
-    const items = all("[data-cat]", scope);
-    const btns = all<HTMLButtonElement>("button[data-filter]", bar);
-    btns.forEach((b) =>
-      on(b, "click", () => {
-        const f = b.dataset.filter;
-        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        items.forEach((it) => (it.hidden = f !== "all" && it.dataset.cat !== f));
-      }),
-    );
-  });
-
-  /* ---------- Reproductor del showreel ---------- */
-  all("[data-reel]").forEach((box) => {
-    const v = box.querySelector("video") as HTMLVideoElement;
-    const bar = box.querySelector("[data-reel-bar]") as HTMLElement;
-    const track = box.querySelector("[data-reel-track]") as HTMLElement;
-    const time = box.querySelector("[data-reel-time]") as HTMLElement;
-    const fs = box.querySelector("[data-reel-fs]");
-    const load = () => {
-      if (!v.getAttribute("src")) v.src = v.dataset.src || "";
-    };
-    const fmt = (s: number) => "00:" + pad(Math.floor(s || 0));
-    const flip = () => {
-      load();
-      if (v.paused) v.play().catch(() => {});
-      else v.pause();
-    };
-    all("[data-reel-toggle]", box).forEach((t) => on(t, "click", flip));
-    on(v, "click", flip);
-    on(v, "play", () => box.setAttribute("data-state", "playing"));
-    on(v, "pause", () => box.setAttribute("data-state", "paused"));
-    on(v, "timeupdate", () => {
-      bar.style.transform = "scaleX(" + v.currentTime / (v.duration || 1) + ")";
-      time.textContent = fmt(v.currentTime);
-    });
-    on(track, "click", (e) => {
-      load();
-      const r = track.getBoundingClientRect();
-      const go = () => (v.currentTime = (((e as MouseEvent).clientX - r.left) / r.width) * (v.duration || 0));
-      if (v.readyState > 0) go();
-      else v.addEventListener("loadedmetadata", go, { once: true });
-      if (v.paused) v.play().catch(() => {});
-    });
-    if (fs)
-      on(fs, "click", () => {
-        load();
-        const w = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-        if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
-        else if (w.webkitEnterFullscreen) w.webkitEnterFullscreen();
-        if (v.paused) v.play().catch(() => {});
-      });
-  });
 
   return () => offs.forEach((f) => f());
 }

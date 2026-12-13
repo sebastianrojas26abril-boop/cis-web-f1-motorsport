@@ -1,9 +1,8 @@
-import { Hero, Nav } from "@/components/landing/Top";
-import { Reel } from "@/components/landing/Reel";
-import { Work } from "@/components/landing/Work";
-import { Brands, Cases, Experience } from "@/components/landing/Proof";
-import { Divisions, Method, Plans } from "@/components/landing/Offer";
-import { Contact, Courtesy, Footer, Player } from "@/components/landing/Close";
+import { Footer, Nav, Player } from "@/components/landing/Chrome";
+import { Hero } from "@/components/landing/Hero";
+import { Universe } from "@/components/landing/Universe";
+import { Plans, Services } from "@/components/landing/Offer";
+import { Contact } from "@/components/landing/Contact";
 import { Enhance } from "@/components/landing/Enhance";
 import { contact, profile } from "@/data/site";
 
@@ -15,9 +14,10 @@ const jsonLd = {
   jobTitle: profile.role,
   address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
   email: `mailto:${contact.email}`,
-  sameAs: [contact.instagramUrl, contact.portfolioUrl],
+  sameAs: [contact.instagramUrl],
 };
 
+/* Landing V4: cinco secciones y nada más. */
 export default function Home() {
   return (
     <>
@@ -25,15 +25,9 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Reel />
-        <Work />
-        <Experience />
-        <Cases />
-        <Brands />
-        <Divisions />
-        <Method />
+        <Universe />
+        <Services />
         <Plans />
-        <Courtesy />
         <Contact />
       </main>
       <Footer />

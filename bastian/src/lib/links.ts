@@ -1,4 +1,4 @@
-import { contact, meeting, projects, siteUrl, videoBase, type Project } from "@/data/site";
+import { contact, meeting, projects, sectors, siteUrl, videoBase, viaAgency, type Category, type Project, type SectorSlug } from "@/data/site";
 
 export function whatsappHref(text?: string) {
   const n = contact.whatsapp.replace(/\D/g, "");
@@ -23,22 +23,24 @@ export const previewSrc = (id: string) => {
   return s ? s.replace(/\.mp4$/, "-prev.mp4") : `${videoBase}prev/${id}.mp4`;
 };
 
-/** Enlace absoluto para el PDF. Los videos alojados aquí necesitan siteUrl. */
-export const absoluteVideoHref = (id: string) => {
-  const s = fullSrc(id);
-  if (!s.startsWith("/")) return s;
-  return siteUrl ? siteUrl.replace(/\/$/, "") + s : undefined;
+const abs = (path: string) => (siteUrl ? siteUrl.replace(/\/$/, "") + path : path);
+
+/** Portafolio por sectores. absolute = para el PDF. */
+export const sectorHref = (slug?: SectorSlug, absolute = false) => {
+  const path = slug ? `/trabajos?sector=${slug}` : "/trabajos";
+  return absolute ? abs(path) : path;
 };
+
+export const sectorOf = (category: Category) => sectors.find((s) => s.name === category)!;
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 export const usd = (n: number) => `US$${n}`;
 
-/** Línea de créditos de un proyecto: categoría · participación · agencia. */
+/** Marca con asterisco si el trabajo fue a través de una agencia. */
+export const brandLabel = (name: string) => (viaAgency.includes(name) ? `${name}*` : name);
+
+/** Línea de créditos: participación · agencia. Sin rol confirmado, solo el sector. */
 export const projectMeta = (p: Project) =>
-  [p.category, p.role, p.via ? "vía agencia" : ""].filter(Boolean).join(" · ");
+  [p.role || p.category, p.via ? `vía ${p.via}` : ""].filter(Boolean).join(" · ");
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-
-/** Mensaje de WhatsApp para elegir un plan. */
-export const planHref = (name: string) =>
-  whatsappHref(`Hola Sebastián, me interesa el plan ${name}. ¿Podemos conversar?`);

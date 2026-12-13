@@ -7,11 +7,11 @@
      # o contra otra URL: node scripts/export-dossier.mjs https://tu-dominio.vercel.app
 
    Genera en public/:
-     dossier/bastian-dossier.pdf                 dossier de 7 páginas, con tarifas
-     dossier/bastian-dossier-sin-precios.pdf     dossier de 7 páginas, sin tarifas
+     dossier/bastian-dossier.pdf                 lookbook de 5 páginas, con tarifario
+     dossier/bastian-dossier-sin-precios.pdf     4 páginas, sin la página de tarifario
      dossier/paginas/{con-precios,sin-precios}/NN-nombre.png
-     dossier/instagram/NN-nombre.png             4 piezas sin precios + 1 tarifario
-     dossier/bastian-instagram.zip               las 5 piezas en un ZIP
+     dossier/instagram/NN-nombre.png             3 piezas sin precios + 1 tarifario
+     dossier/bastian-instagram.zip               las 4 piezas en un ZIP
      og.jpg                                      vista previa al compartir el enlace
 
    Además verifica cada salida: tamaño exacto de cada PNG, número de
@@ -32,9 +32,9 @@ const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "pu
 const OUT = path.join(PUBLIC, "dossier");
 
 const JOBS = [
-  { set: "dossier", v: "precios", dir: "paginas/con-precios", pdf: "bastian-dossier.pdf", count: 7 },
-  { set: "dossier", v: "sin-precios", dir: "paginas/sin-precios", pdf: "bastian-dossier-sin-precios.pdf", count: 7 },
-  { set: "instagram", v: "precios", dir: "instagram", zip: "bastian-instagram.zip", count: 5 },
+  { set: "dossier", v: "precios", dir: "paginas/con-precios", pdf: "bastian-dossier.pdf", count: 5 },
+  { set: "dossier", v: "sin-precios", dir: "paginas/sin-precios", pdf: "bastian-dossier-sin-precios.pdf", count: 4 },
+  { set: "instagram", v: "precios", dir: "instagram", zip: "bastian-instagram.zip", count: 4 },
 ];
 
 const problems = [];

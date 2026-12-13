@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Sistema visual V3 — cambia aquí y se actualiza todo */
+/* Sistema visual V4 — cambia aquí y se actualiza todo */
 @theme {
   --color-obsidian: #08090b;
   --color-carbon: #15171b;
@@ -112,23 +112,14 @@
   animation-delay: var(--d, 0ms);
 }
 
-/* Línea de progreso de la metodología */
-.motion [data-line] {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.6s var(--ease-cine);
-}
-.motion [data-line].in {
-  transform: scaleX(1);
-}
-@media (width < 64rem) {
-  .motion [data-line] {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  .motion [data-line].in {
-    transform: scaleY(1);
-  }
+/* Grano cinematográfico: una textura estática, sin coste de animación */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Detalles <details> sin marcador nativo */

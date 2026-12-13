@@ -17,7 +17,7 @@ export default async function PrintPage({ searchParams }: { searchParams: SP }) 
   return (
     <>
       {/* Sin página en blanco al final: el salto va solo ENTRE páginas */}
-      <style>{`@page{size:1080px 1350px;margin:0}html,body{margin:0;background:#08090B}.print-page+.print-page{break-before:page}`}</style>
+      <style>{`@page{size:1080px 1350px;margin:0}html,body{margin:0;background:#08090B}.grain{display:none}.print-page+.print-page{break-before:page}@media print{.dossier-grain{display:none}}`}</style>
       {buildDossier(set, version).map((p) => (
         <div key={p.name} className="print-page" data-name={p.name}>
           {p.node}

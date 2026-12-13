@@ -126,16 +126,16 @@ export function DossierStudio({ initialVersion, initialSet }: { initialVersion: 
           </Link>
           <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Dossier</h1>
           <p className="mt-3 max-w-lg text-mute">
-            Piezas de 1080 × 1350 px para enviar por mensaje directo desde {contact.instagramUser}. Dossier de 7 páginas, con o
-            sin tarifas, y 5 piezas para Instagram (4 sin precios y 1 tarifario). Descarga en PNG, ZIP o PDF.
+            Piezas de 1080 × 1350 px para enviar por mensaje directo desde {contact.instagramUser}. Dossier de 5 páginas (4 sin
+            tarifario) y 4 piezas para Instagram (3 sin precios y 1 tarifario). Descarga en PNG, ZIP o PDF.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
         <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Extensión">
           {(
             [
-              ["dossier", "Dossier · 7"],
-              ["instagram", "Instagram · 5"],
+              ["dossier", "Dossier · 5"],
+              ["instagram", "Instagram · 4"],
             ] as const
           ).map(([v, t]) => (
             <button

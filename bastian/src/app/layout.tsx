@@ -12,8 +12,8 @@ const base =
   siteUrl ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
-const title = `${profile.alias}. — ${profile.studio} · ${profile.city}`;
-const description = `${profile.slogan.join(" ")} ${profile.heroLine} ${profile.name}, ${profile.role.toLowerCase()} en ${profile.city}.`;
+const title = `Hola, soy ${profile.alias}. — ${profile.role} · ${profile.city}`;
+const description = `${profile.slogan.join(" ")} ${profile.intro} ${profile.name}, ${profile.city}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -42,7 +42,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${grotesk.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <div aria-hidden className="grain" />
+      </body>
     </html>
   );
 }
