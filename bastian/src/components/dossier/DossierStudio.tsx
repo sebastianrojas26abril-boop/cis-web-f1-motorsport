@@ -1,0 +1,222 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { contact, dossier, profile } from "@/data/site";
+import { Icon, btn } from "@/components/ui";
+import { pad2 } from "@/lib/links";
+import { PAGE_H, PAGE_W, dossierPages, type DossierVersion } from "./DossierPages";
+
+const fileName = (v: DossierVersion, i: number, name: string) =>
+  `bastian-${v === "precios" ? "" : "sin-precios-"}${pad2(i + 1)}-${name}.png`;
+
+async function renderPng(node: HTMLElement) {
+  const { toPng } = await import("html-to-image");
+  const opts = { width: PAGE_W, height: PAGE_H, pixelRatio: 1, cacheBust: true, backgroundColor: "#101010" };
+  // Primera pasada "en caliente": Safari a veces omite imágenes en el primer render.
+  await toPng(node, opts);
+  return toPng(node, opts);
+}
+
+async function dataUrlToBlob(url: string) {
+  return (await fetch(url)).blob();
+}
+
+function save(blob: Blob, name: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+const noop = () => () => {};
+let shareCache: boolean | undefined;
+function shareSupported() {
+  if (shareCache === undefined) {
+    const test = new File([new Blob()], "t.png", { type: "image/png" });
+    shareCache = !!navigator.canShare?.({ files: [test] });
+  }
+  return shareCache;
+}
+
+export function DossierStudio({ initialVersion }: { initialVersion: DossierVersion }) {
+  const [version, setVersion] = useState<DossierVersion>(initialVersion);
+  const [busy, setBusy] = useState<string | null>(null);
+  const canShare = useSyncExternalStore(noop, shareSupported, () => false);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  const pages = dossierPages(version);
+
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("v", version);
+    window.history.replaceState(null, "", u);
+  }, [version]);
+
+  const node = (i: number) => refs.current[i]?.querySelector<HTMLElement>("[data-dossier-page]") ?? null;
+
+  async function run(label: string, fn: () => Promise<void>) {
+    setBusy(label);
+    try {
+      await document.fonts.ready;
+      await fn();
+    } catch (e) {
+      console.error(e);
+      alert("No se pudo generar el archivo. Intenta de nuevo o usa los PDF ya generados.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const downloadOne = (i: number) =>
+    run(`png-${i}`, async () => {
+      const n = node(i);
+      if (!n) return;
+      save(await dataUrlToBlob(await renderPng(n)), fileName(version, i, pages[i].name));
+    });
+
+  const allPngs = async () => {
+    const out: { name: string; blob: Blob }[] = [];
+    for (let i = 0; i < pages.length; i++) {
+      const n = node(i);
+      if (n) out.push({ name: fileName(version, i, pages[i].name), blob: await dataUrlToBlob(await renderPng(n)) });
+    }
+    return out;
+  };
+
+  const downloadZip = () =>
+    run("zip", async () => {
+      const { default: JSZip } = await import("jszip");
+      const zip = new JSZip();
+      for (const f of await allPngs()) zip.file(f.name, f.blob);
+      save(await zip.generateAsync({ type: "blob" }), `bastian-dossier${version === "precios" ? "" : "-sin-precios"}.zip`);
+    });
+
+  const downloadPdf = () =>
+    run("pdf", async () => {
+      const { jsPDF } = await import("jspdf");
+      const pdf = new jsPDF({ unit: "px", format: [PAGE_W, PAGE_H], orientation: "portrait", hotfixes: ["px_scaling"] });
+      for (let i = 0; i < pages.length; i++) {
+        const n = node(i);
+        if (!n) continue;
+        if (i > 0) pdf.addPage([PAGE_W, PAGE_H], "portrait");
+        pdf.addImage(await renderPng(n), "PNG", 0, 0, PAGE_W, PAGE_H, undefined, "FAST");
+      }
+      pdf.save(`bastian-dossier${version === "precios" ? "" : "-sin-precios"}.pdf`);
+    });
+
+  const share = () =>
+    run("share", async () => {
+      const files = (await allPngs()).map((f) => new File([f.blob], f.name, { type: "image/png" }));
+      await navigator.share({ files, title: `Dossier ${profile.alias}` }).catch(() => {});
+    });
+
+  const staticPdf = version === "precios" ? dossier.pdfWithPrices : dossier.pdfNoPrices;
+
+  return (
+    <div className="container-x py-10 md:py-16">
+      <div className="mb-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Link href="/" className="label text-mute hover:text-ivory">
+            ← {profile.alias} · inicio
+          </Link>
+          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Dossier</h1>
+          <p className="mt-3 max-w-lg text-mute">
+            6 páginas de 1080 × 1350 px, listas para enviar por Instagram a {contact.instagramUser}. Descarga cada página en
+            PNG, todas en ZIP o en PDF.
+          </p>
+        </div>
+        <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Versión">
+          {(
+            [
+              ["precios", "Con tarifas"],
+              ["sin-precios", "Primer contacto (sin precios)"],
+            ] as const
+          ).map(([v, t]) => (
+            <button
+              key={v}
+              role="tab"
+              aria-selected={version === v}
+              onClick={() => setVersion(v)}
+              className={`h-10 rounded-full px-4 text-sm transition-colors ${version === v ? "bg-ivory text-ink" : "text-mute hover:text-ivory"}`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="sticky top-0 z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto border-y border-line bg-ink px-5 py-3 [scrollbar-width:none] md:mx-0 md:rounded-full md:border md:px-3">
+        {canShare && (
+          <button onClick={share} disabled={!!busy} className={btn.primary}>
+            <Icon name="ig" /> {busy === "share" ? "Preparando…" : "Compartir (Instagram)"}
+          </button>
+        )}
+        <button onClick={downloadZip} disabled={!!busy} className={canShare ? btn.ghost : btn.primary}>
+          <Icon name="download" /> {busy === "zip" ? "Generando…" : "Todas en PNG (ZIP)"}
+        </button>
+        <button onClick={downloadPdf} disabled={!!busy} className={btn.ghost}>
+          <Icon name="download" /> {busy === "pdf" ? "Generando…" : "PDF"}
+        </button>
+        <a href={staticPdf} download className={btn.ghost}>
+          PDF optimizado
+        </a>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {pages.map((p, i) => (
+          <figure key={`${version}-${p.name}`}>
+            <Scaled
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+            >
+              {p.node}
+            </Scaled>
+            <figcaption className="mt-3 flex items-center justify-between">
+              <span className="label text-mute">
+                {pad2(i + 1)} · {p.name}
+              </span>
+              <button
+                onClick={() => downloadOne(i)}
+                disabled={!!busy}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:border-ivory disabled:opacity-50"
+              >
+                <Icon name="download" /> {busy === `png-${i}` ? "…" : "PNG"}
+              </button>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Muestra una página de 1080 × 1350 escalada al ancho de su columna.
+    La página en sí no lleva transform, así que se exporta a tamaño real. */
+function Scaled({ children, ref }: { children: React.ReactNode; ref: (el: HTMLDivElement | null) => void }) {
+  const box = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.3);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(el.clientWidth / PAGE_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={(el) => {
+        box.current = el;
+        ref(el);
+      }}
+      className="relative aspect-[1080/1350] w-full overflow-hidden rounded-sm ring-1 ring-line"
+    >
+      <div className="absolute top-0 left-0" style={{ transform: `scale(${scale})`, transformOrigin: "top left", width: PAGE_W, height: PAGE_H }}>
+        {children}
+      </div>
+    </div>
+  );
+}
