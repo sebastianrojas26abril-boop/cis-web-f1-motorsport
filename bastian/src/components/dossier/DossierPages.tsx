@@ -24,7 +24,7 @@ import {
   stats,
   tools,
 } from "@/data/site";
-import { frameSrc, fullSrc, mailtoHref, meetingHref, pad2, usd, whatsappHref } from "@/lib/links";
+import { absoluteVideoHref, frameSrc, mailtoHref, meetingHref, pad2, usd, whatsappHref } from "@/lib/links";
 
 /* Cada página mide exactamente 1080 × 1350 px (4:5, Instagram).
    Todo el contenido sale de src/data/site.ts. */
@@ -199,7 +199,7 @@ function Experience(p: P) {
 
 function Tile({ id, brand, meta, h }: { id: string; brand: string; meta: string; h: number }) {
   return (
-    <a href={fullSrc(id)} className="relative block overflow-hidden rounded-[6px] bg-graphite" style={{ height: h }}>
+    <a href={absoluteVideoHref(id)} className="relative block overflow-hidden rounded-[6px] bg-graphite" style={{ height: h }}>
       <img src={frameSrc(id)} alt="" className="h-full w-full object-cover object-[50%_40%]" />
       <span className="absolute top-[14px] left-[14px] grid size-[44px] place-items-center rounded-full bg-ink/80">
         <span className="ml-[4px] border-y-[9px] border-l-[14px] border-y-transparent border-l-ivory" />
@@ -216,7 +216,7 @@ function WorkGrid({ h }: { h: number }) {
   return (
     <div className="grid grid-cols-3 gap-[14px]">
       {selectedWork.map((w) => (
-        <Tile key={w.id} id={w.id} brand={w.brand} meta={w.category} h={h} />
+        <Tile key={w.id} id={w.id} brand={w.brand} meta={w.via ? `${w.category} · vía agencia` : w.category} h={h} />
       ))}
     </div>
   );
@@ -299,12 +299,12 @@ function Brands(p: P) {
   return (
     <Page {...p} section="Marcas">
       <Head kicker="Marcas" title="Marcas y proyectos." className="mt-[56px]" />
-      <ul className="mt-[34px] grid grid-cols-3 gap-[10px]">
+      <ul className="mt-[30px] grid grid-cols-3 gap-[10px]">
         {brands.map((b) => (
-          <li key={b.name} className="relative h-[112px] overflow-hidden rounded-[6px] bg-graphite">
+          <li key={b.name} className="relative h-[100px] overflow-hidden rounded-[6px] bg-graphite">
             {b.image && <img src={b.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
             <div className="relative flex h-full flex-col justify-between px-[18px] py-[14px]">
-              <span className="font-mono text-[16px] tracking-[0.12em] text-ivory/70 uppercase">{b.sector}</span>
+              <span className="font-mono text-[16px] tracking-[0.12em] text-ivory/70 uppercase">{b.sector}{b.via && <span className="text-lime"> · vía agencia</span>}</span>
               {b.logo ? (
                 <img src={b.logo} alt={b.name} className="h-[40px] w-auto self-start object-contain" />
               ) : (
@@ -316,7 +316,7 @@ function Brands(p: P) {
       </ul>
       <div className="mt-auto mb-[30px] border-t border-line pt-[22px]">
         <Label className="text-mute">A través de agencias creativas</Label>
-        <ul className="mt-[12px] space-y-[6px] text-[26px]">
+        <ul className="mt-[12px] space-y-[6px] text-[24px] leading-snug">
           {agencies.map((a) => (
             <li key={a.name}>
               <span className="font-semibold">{a.name}</span>

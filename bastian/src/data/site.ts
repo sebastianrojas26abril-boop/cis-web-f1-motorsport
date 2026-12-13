@@ -68,20 +68,24 @@ export const pillars = [
   { title: "Plataformas", detail: "Conozco cómo se consume en Instagram, TikTok y YouTube y edito para cada una." },
 ];
 
-export const tools = ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut"];
+export const tools = ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut", "Photoshop", "Lightroom", "Higgsfield (IA)"];
 
 /* ---------- Proyectos ----------
    id     = nombre del archivo (imagen en /public/work/<id>.jpg y video
             <videoBase>full/<id>.mp4 en tu portafolio actual).
-   role   = tu participación real. CONFIRMAR: está puesto "Edición" en
-            todos; cambia a "Grabación y edición" donde también grabaste.
-   via    = agencia, si el trabajo fue a través de una.
+   role   = tu participación real. Tu CV confirma edición en todas las
+            marcas; cambia a "Grabación y edición" donde también grabaste.
+   via    = agencia, si el trabajo fue a través de una (según tu CV,
+            Raw Creative Studio: Qchurros, Teisters, Circular, Pethub, Timbó…).
+   src    = video alojado en este sitio (/public/video/work). Si no se pone,
+            se usa <videoBase>full/<id>.mp4 del portafolio actual.
    El orden importa: los 6 primeros forman el "Selected Work". */
 
 export const videoBase = "https://portfolio-delta-pearl-k8zycqp160.vercel.app/assets/video/";
 
 export const categories = [
   "Automotriz",
+  "Fitness",
   "Gastronomía",
   "Lifestyle y experiencias",
   "Creadores",
@@ -97,40 +101,43 @@ export type Project = {
   category: Category;
   role: string;
   via?: string;
+  src?: string;
 };
 
 const ED = "Edición";
+const RAW = "Raw Creative Studio";
 
 export const projects: Project[] = [
   // Selected Work (6)
   { id: "automotriz-mitsubishi-3", brand: "Mitsubishi", title: "Outlander", category: "Automotriz", role: ED },
-  { id: "gastronomia-timbo-2", brand: "Timbó", title: "Carta y bebidas", category: "Gastronomía", role: ED },
-  { id: "empresas-sun-valley-2", brand: "Sun Valley", title: "Serie de reels", category: "Lifestyle y experiencias", role: ED },
-  { id: "gastronomia-teisters-5", brand: "Teisters", title: "Dot cake", category: "Creadores", role: ED, via: "Raw Creative Studio" },
+  { id: "fitness-sun-warriors-1", brand: "Sun Warriors", title: "Sesión de ropa deportiva", category: "Fitness", role: ED, src: "/video/work/fitness-sun-warriors-1.mp4" },
+  { id: "gastronomia-timbo-2", brand: "Timbó", title: "Carta y bebidas", category: "Gastronomía", role: ED, via: RAW },
+  { id: "gastronomia-teisters-5", brand: "Teisters", title: "Dot cake", category: "Creadores", role: ED, via: RAW },
   { id: "empresas-costagas-2", brand: "Costagas", title: "Reel de marca", category: "Producto y publicidad", role: ED },
   { id: "eventos-travex-1", brand: "Travex", title: "Recap de mundiales", category: "Eventos", role: ED },
   // Resto del portafolio
+  { id: "empresas-sun-valley-2", brand: "Sun Valley", title: "Serie de reels", category: "Lifestyle y experiencias", role: ED },
   { id: "automotriz-f1-motorsport-3", brand: "F1 Motorsport", title: "Porsche Macan GTS", category: "Automotriz", role: ED },
-  { id: "gastronomia-timbo-3", brand: "Timbó", title: "Nosotros lo hacemos", category: "Gastronomía", role: ED },
+  { id: "gastronomia-timbo-3", brand: "Timbó", title: "Nosotros lo hacemos", category: "Gastronomía", role: ED, via: RAW },
   { id: "automotriz-mitsubishi-2", brand: "Mitsubishi", title: "Un modelo para cada plan", category: "Automotriz", role: ED },
   { id: "gastronomia-decantorino-2", brand: "Decantorino", title: "El regalo para el vino", category: "Gastronomía", role: ED },
   { id: "empresas-artseven-1", brand: "Artseven", title: "Genios del Arte", category: "Lifestyle y experiencias", role: ED },
-  { id: "gastronomia-teisters-4", brand: "Teisters", title: "Cata de dulces", category: "Creadores", role: ED, via: "Raw Creative Studio" },
+  { id: "gastronomia-teisters-4", brand: "Teisters", title: "Cata de dulces", category: "Creadores", role: ED, via: RAW },
   { id: "empresas-puntualab-1", brand: "Puntualab", title: "Sin instalar nada", category: "Producto y publicidad", role: ED },
   { id: "eventos-tiaudio-1", brand: "T.I Audio", title: "Evento en Tacna", category: "Eventos", role: ED },
   { id: "automotriz-fuso-1", brand: "FUSO", title: "El favorito de las mudanzas", category: "Automotriz", role: ED },
-  { id: "gastronomia-qchurros-4", brand: "Qchurros", title: "Churros de pistacho", category: "Gastronomía", role: ED },
+  { id: "gastronomia-qchurros-4", brand: "Qchurros", title: "Churros de pistacho", category: "Gastronomía", role: ED, via: RAW },
   { id: "empresas-sun-valley-5", brand: "Sun Valley", title: "¿Cómo se siente tu cuerpo?", category: "Lifestyle y experiencias", role: ED },
-  { id: "gastronomia-teisters-7", brand: "Teisters", title: "Las mejores empanadas", category: "Creadores", role: ED, via: "Raw Creative Studio" },
+  { id: "gastronomia-teisters-7", brand: "Teisters", title: "Las mejores empanadas", category: "Creadores", role: ED, via: RAW },
   { id: "gastronomia-plaza-vea-1", brand: "Plaza Vea", title: "Perú pasión", category: "Producto y publicidad", role: ED },
   { id: "eventos-camifest-1", brand: "Camifest", title: "Festival", category: "Eventos", role: ED },
   { id: "automotriz-fuso-3", brand: "FUSO", title: "Carrocería", category: "Automotriz", role: ED },
-  { id: "gastronomia-timbo-4", brand: "Timbó", title: "San Valentín", category: "Gastronomía", role: ED },
+  { id: "gastronomia-timbo-4", brand: "Timbó", title: "San Valentín", category: "Gastronomía", role: ED, via: RAW },
   { id: "automotriz-f1-motorsport-1", brand: "F1 Motorsport", title: "Diagnóstico con escáner", category: "Automotriz", role: ED },
   { id: "empresas-costagas-3", brand: "Costagas", title: "47 años en tu cocina", category: "Producto y publicidad", role: ED },
-  { id: "gastronomia-timbo-5", brand: "Timbó", title: "Suspiro, desde el siglo XIX", category: "Gastronomía", role: ED },
+  { id: "gastronomia-timbo-5", brand: "Timbó", title: "Suspiro, desde el siglo XIX", category: "Gastronomía", role: ED, via: RAW },
   { id: "eventos-costagas-1", brand: "Costagas", title: "Activación", category: "Eventos", role: ED },
-  { id: "gastronomia-qchurros-2", brand: "Qchurros", title: "Xmas box", category: "Gastronomía", role: ED },
+  { id: "gastronomia-qchurros-2", brand: "Qchurros", title: "Xmas box", category: "Gastronomía", role: ED, via: RAW },
 ];
 
 export const selectedWork = projects.slice(0, 6);
@@ -139,13 +146,13 @@ export const selectedWork = projects.slice(0, 6);
 export const showreel = {
   src: "/video/showreel.mp4",
   poster: "/video/showreel-poster.jpg",
-  seconds: 39,
+  seconds: 44,
 };
 
 /* Conciertos en YouTube (horizontal). */
 export const liveSessions = [
-  { brand: "Waves Sessions", title: "Mimo — La Samba (en vivo)", yt: "na1V0nXCfkQ" },
-  { brand: "Waves Sessions", title: "Waveando en Casa Bagre", yt: "r9GOdsIvnho" },
+  { brand: "Wave Sessions", title: "Mimo — La Samba (en vivo)", yt: "na1V0nXCfkQ" },
+  { brand: "Wave Sessions", title: "Waveando en Casa Bagre", yt: "r9GOdsIvnho" },
   { brand: "Drum Class", title: "Alexis Wong #20", yt: "GwfRIbMcpoQ" },
 ];
 
@@ -179,7 +186,7 @@ export const cases: CaseStudy[] = [
     program: "+QTV",
     context: "Programa de análisis y conversación de fútbol.",
     goal: "Mantener presencia diaria en redes con lo más comentado del programa.",
-    solution: "Siete clips diarios con titulares claros, ritmo de conversación y formato vertical.",
+    solution: "Entre 7 y 8 clips diarios, unos 40 por semana, con titulares claros, ritmo de conversación y formato vertical.",
     role: "Editor de redes y clipero",
     result: "+175 videos publicados. Un clip alcanzó 494,6 mil visualizaciones.",
     images: ["/img/casos/mqf-494mil.jpg", "/img/casos/mqf-clip-1.jpg"],
@@ -196,19 +203,22 @@ export const cases: CaseStudy[] = [
 
 /* ---------- Marcas ----------
    logo: ruta a un logo oficial autorizado (SVG/PNG en /public/logos).
-   Mientras esté vacío se muestra el nombre. CONFIRMAR qué marcas
-   fueron trabajos directos y cuáles vía agencia. */
-export type Brand = { name: string; sector: string; image?: string; logo?: string };
+   Mientras esté vacío se muestra el nombre. */
+export type Brand = { name: string; sector: string; image?: string; logo?: string; via?: string };
 
+/* Marcas de tu CV (más Sun Warriors, del material que enviaste).
+   via = trabajo hecho a través de una agencia; se indica en la ficha. */
 export const brands: Brand[] = [
   { name: "Mitsubishi", sector: "Automotriz", image: "/work/automotriz-mitsubishi-2.jpg" },
   { name: "FUSO", sector: "Automotriz", image: "/work/automotriz-fuso-1.jpg" },
   { name: "F1 Motorsport", sector: "Automotriz", image: "/work/automotriz-f1-motorsport-3.jpg" },
   { name: "Ford", sector: "Automotriz" },
+  { name: "Sun Warriors", sector: "Fitness", image: "/work/fitness-sun-warriors-1.jpg" },
   { name: "Plaza Vea", sector: "Retail", image: "/work/gastronomia-plaza-vea-1.jpg" },
-  { name: "Timbó", sector: "Gastronomía", image: "/work/gastronomia-timbo-3.jpg" },
   { name: "Decantorino", sector: "Gastronomía", image: "/work/gastronomia-decantorino-2.jpg" },
-  { name: "Qchurros", sector: "Gastronomía", image: "/work/gastronomia-qchurros-4.jpg" },
+  { name: "Timbó", sector: "Gastronomía", image: "/work/gastronomia-timbo-3.jpg", via: RAW },
+  { name: "Qchurros", sector: "Gastronomía", image: "/work/gastronomia-qchurros-4.jpg", via: RAW },
+  { name: "Teisters", sector: "Creadores", image: "/work/gastronomia-teisters-5.jpg", via: RAW },
   { name: "Costagas", sector: "Energía", image: "/work/empresas-costagas-2.jpg" },
   { name: "Sun Valley", sector: "Bienestar", image: "/work/empresas-sun-valley-2.jpg" },
   { name: "Puntualab", sector: "Software", image: "/work/empresas-puntualab-1.jpg" },
@@ -216,13 +226,12 @@ export const brands: Brand[] = [
   { name: "+QTV", sector: "Streaming", image: "/img/casos/mvp-1-7m.jpg" },
   { name: "Másquefútbol", sector: "Streaming", image: "/img/casos/mqf-494mil.jpg" },
   { name: "Travex", sector: "Eventos", image: "/work/eventos-travex-1.jpg" },
-  { name: "T.I Audio", sector: "Eventos", image: "/work/eventos-tiaudio-1.jpg" },
-  { name: "TCS", sector: "Corporativo" },
-  { name: "Emergent.pe", sector: "Música en vivo" },
+  { name: "Emergent.pe", sector: "Eventos" },
 ];
 
+/* Agencias con las que trabajas y sus marcas (según tu CV). */
 export const agencies = [
-  { name: "Raw Creative Studio", brands: ["Teisters", "Circular"] },
+  { name: "Raw Creative Studio", brands: ["Qchurros", "Teisters", "Triphasik", "Circular", "Daniel Reátegui", "Pethub", "Timbó"] },
   { name: "Flama Creators", brands: [] as string[] },
 ];
 

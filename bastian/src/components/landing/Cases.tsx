@@ -72,7 +72,7 @@ export function Brands() {
           {brands.map((b) => (
             <li key={b.name} className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[4px] bg-graphite p-3.5" data-reveal>
               {b.image && <Image src={b.image} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" className="object-cover opacity-30" />}
-              <span className="label relative text-[10px] text-ivory/70">{b.sector}</span>
+              <span className="label relative text-[10px] text-ivory/70">{b.sector}{b.via && <span className="text-lime"> · vía agencia</span>}</span>
               {b.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={b.logo} alt={b.name} className="relative h-8 w-auto self-start object-contain" />

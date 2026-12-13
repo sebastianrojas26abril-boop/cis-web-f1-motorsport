@@ -42,7 +42,7 @@ Cada cambio actualiza a la vez la landing, el dossier y los PNG (estos últimos 
 | WhatsApp, Instagram, correo | `contact` |
 | Reunión | `meeting.meetingUrl`. Está vacío: mientras no tenga valor, "Solicitar reunión" abre WhatsApp con un mensaje prellenado. Si creas una página de citas de Google Calendar, pega su URL aquí |
 | Cifras | `stats` |
-| Proyectos | `projects`. Los 6 primeros forman el Selected Work del dossier. Cada uno necesita `public/work/<id>.jpg` (vertical 720 × 1280). El video se carga desde `videoBase` |
+| Proyectos | `projects`. Los 6 primeros forman el Selected Work del dossier. Cada uno necesita `public/work/<id>.jpg` (vertical 720 × 1280). El video se carga desde `videoBase`; si pones `src`, sale de este sitio (`public/video/work/<id>.mp4` y una vista previa `<id>-prev.mp4`) |
 | Casos | `cases`. Solo con resultados verificables |
 | Marcas y agencias | `brands` y `agencies`. Para un logo oficial, pon el archivo en `public/logos/` y añade `logo: "/logos/x.svg"` |
 | Servicios | `services` |
@@ -103,5 +103,11 @@ npm run dev
 6. Pega esa URL en la bio de Instagram.
 
 Para actualizar después: edita `site.ts`, ejecuta `npm run export:dossier` y haz commit y push. Vercel vuelve a desplegar solo.
+
+## Versión HTML de un solo archivo
+
+`entregables/bastian-landing.html` es la landing completa en un solo archivo: se abre con doble clic, sin servidor.
+Lleva incrustados las imágenes, las fuentes, el showreel, el video de Sun Warriors y el PDF. Los demás videos se cargan desde tu portafolio, así que necesita internet.
+Sirve para revisar o enviar una vista previa. Para la bio de Instagram usa el despliegue en Vercel.
 
 Lo pendiente de confirmar o entregar está en `PENDIENTES.md`.

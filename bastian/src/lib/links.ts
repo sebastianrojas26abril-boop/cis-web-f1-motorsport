@@ -1,4 +1,4 @@
-import { contact, meeting, videoBase } from "@/data/site";
+import { contact, meeting, projects, siteUrl, videoBase } from "@/data/site";
 
 export function whatsappHref(text?: string) {
   const n = contact.whatsapp.replace(/\D/g, "");
@@ -13,8 +13,22 @@ export function meetingHref() {
 export const mailtoHref = `mailto:${contact.email}`;
 
 export const frameSrc = (id: string) => `/work/${id}.jpg`;
-export const previewSrc = (id: string) => `${videoBase}prev/${id}.mp4`;
-export const fullSrc = (id: string) => `${videoBase}full/${id}.mp4`;
+
+/** Video alojado en este sitio (campo src del proyecto), si existe. */
+const localSrc = (id: string) => projects.find((p) => p.id === id)?.src;
+
+export const fullSrc = (id: string) => localSrc(id) ?? `${videoBase}full/${id}.mp4`;
+export const previewSrc = (id: string) => {
+  const s = localSrc(id);
+  return s ? s.replace(/\.mp4$/, "-prev.mp4") : `${videoBase}prev/${id}.mp4`;
+};
+
+/** Enlace absoluto para el PDF. Los videos alojados aquí necesitan siteUrl. */
+export const absoluteVideoHref = (id: string) => {
+  const s = fullSrc(id);
+  if (!s.startsWith("/")) return s;
+  return siteUrl ? siteUrl.replace(/\/$/, "") + s : undefined;
+};
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 export const usd = (n: number) => `US$${n}`;
