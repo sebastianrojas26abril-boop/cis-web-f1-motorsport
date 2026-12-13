@@ -16,6 +16,6 @@ export default async function DossierPage({
 }) {
   const { v, set } = await searchParams;
   const version: DossierVersion = v === "sin-precios" ? "sin-precios" : "precios";
-  const dossierSet: DossierSet = set === "completo" ? "completo" : "breve";
+  const dossierSet: DossierSet = set === "instagram" ? "instagram" : "dossier";
   return <DossierStudio initialVersion={version} initialSet={dossierSet} />;
 }

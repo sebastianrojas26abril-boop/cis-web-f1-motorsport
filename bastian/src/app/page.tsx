@@ -1,13 +1,10 @@
-import { MobileBar, Nav } from "@/components/landing/Header";
-import { Hero } from "@/components/landing/Hero";
-import { Showreel } from "@/components/landing/Showreel";
-import { Experience, Value } from "@/components/landing/About";
+import { Hero, Nav } from "@/components/landing/Top";
+import { Reel } from "@/components/landing/Reel";
 import { Work } from "@/components/landing/Work";
-import { Brands, Cases } from "@/components/landing/Cases";
-import { Method, Services } from "@/components/landing/Offer";
-import { Courtesy, Faq, Plans } from "@/components/landing/Plans";
-import { Contact, Footer } from "@/components/landing/Contact";
-import { RevealObserver } from "@/components/landing/RevealObserver";
+import { Brands, Cases, Experience } from "@/components/landing/Proof";
+import { Divisions, Method, Plans } from "@/components/landing/Offer";
+import { Contact, Courtesy, Footer, Player } from "@/components/landing/Close";
+import { Enhance } from "@/components/landing/Enhance";
 import { contact, profile } from "@/data/site";
 
 const jsonLd = {
@@ -28,22 +25,20 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Showreel />
-        <Value />
-        <Experience />
+        <Reel />
         <Work />
+        <Experience />
         <Cases />
         <Brands />
-        <Services />
+        <Divisions />
         <Method />
         <Plans />
-        <Faq />
         <Courtesy />
         <Contact />
       </main>
       <Footer />
-      <MobileBar />
-      <RevealObserver />
+      <Player />
+      <Enhance />
     </>
   );
 }

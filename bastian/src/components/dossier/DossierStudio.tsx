@@ -7,7 +7,7 @@ import { Icon, btn } from "@/components/ui";
 import { pad2 } from "@/lib/links";
 import { PAGE_H, PAGE_W, buildDossier, type DossierSet, type DossierVersion } from "./DossierPages";
 
-const tag = (set: DossierSet, v: DossierVersion) => `${set}-${v === "precios" ? "con-precios" : "sin-precios"}`;
+const tag = (set: DossierSet, v: DossierVersion) => (set === "instagram" ? "instagram" : `dossier-${v === "precios" ? "con-precios" : "sin-precios"}`);
 const fileName = (set: DossierSet, v: DossierVersion, i: number, name: string) => `bastian-${tag(set, v)}-${pad2(i + 1)}-${name}.png`;
 
 async function renderPng(node: HTMLElement) {
@@ -115,27 +115,27 @@ export function DossierStudio({ initialVersion, initialSet }: { initialVersion: 
       await navigator.share({ files, title: `Dossier ${profile.alias}` }).catch(() => {});
     });
 
-  const staticPdf = `/dossier/bastian-dossier${set === "breve" ? "-breve" : ""}${version === "precios" ? "" : "-sin-precios"}.pdf`;
+  const staticPdf = `/dossier/bastian-dossier${version === "precios" ? "" : "-sin-precios"}.pdf`;
 
   return (
     <div className="container-x py-10 md:py-16">
       <div className="mb-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <Link href="/" className="label text-mute hover:text-ivory">
+          <Link href="/" className="mono text-mute hover:text-pearl">
             ← {profile.alias} · inicio
           </Link>
           <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Dossier</h1>
           <p className="mt-3 max-w-lg text-mute">
-            Piezas de 1080 × 1350 px para enviar por mensaje directo desde {contact.instagramUser}. Versión breve (4) para el
-            primer contacto y completa (9), con o sin tarifas. Descarga cada pieza en PNG, todas en ZIP o en PDF.
+            Piezas de 1080 × 1350 px para enviar por mensaje directo desde {contact.instagramUser}. Dossier de 7 páginas, con o
+            sin tarifas, y 5 piezas para Instagram (4 sin precios y 1 tarifario). Descarga en PNG, ZIP o PDF.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
         <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Extensión">
           {(
             [
-              ["breve", "Breve · 4"],
-              ["completo", "Completo · 9"],
+              ["dossier", "Dossier · 7"],
+              ["instagram", "Instagram · 5"],
             ] as const
           ).map(([v, t]) => (
             <button
@@ -143,12 +143,13 @@ export function DossierStudio({ initialVersion, initialSet }: { initialVersion: 
               role="tab"
               aria-selected={set === v}
               onClick={() => setSet(v)}
-              className={`h-10 rounded-full px-4 text-sm transition-colors ${set === v ? "bg-ivory text-ink" : "text-mute hover:text-ivory"}`}
+              className={`h-10 rounded-full px-4 text-sm transition-colors ${set === v ? "bg-pearl text-obsidian" : "text-mute hover:text-pearl"}`}
             >
               {t}
             </button>
           ))}
         </div>
+        {set === "dossier" && (
         <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Versión">
           {(
             [
@@ -161,30 +162,33 @@ export function DossierStudio({ initialVersion, initialSet }: { initialVersion: 
               role="tab"
               aria-selected={version === v}
               onClick={() => setVersion(v)}
-              className={`h-10 rounded-full px-4 text-sm transition-colors ${version === v ? "bg-ivory text-ink" : "text-mute hover:text-ivory"}`}
+              className={`h-10 rounded-full px-4 text-sm transition-colors ${version === v ? "bg-pearl text-obsidian" : "text-mute hover:text-pearl"}`}
             >
               {t}
             </button>
           ))}
         </div>
+        )}
         </div>
       </div>
 
-      <div className="sticky top-0 z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto border-y border-line bg-ink px-5 py-3 [scrollbar-width:none] md:mx-0 md:rounded-full md:border md:px-3">
+      <div className="sticky top-0 z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto border-y border-line bg-obsidian px-5 py-3 [scrollbar-width:none] md:mx-0 md:rounded-full md:border md:px-3">
         {canShare && (
-          <button onClick={share} disabled={!!busy} className={btn.primary}>
-            <Icon name="ig" /> {busy === "share" ? "Preparando…" : "Compartir (Instagram)"}
+          <button onClick={share} disabled={!!busy} className={btn.lime}>
+            <Icon name="arrow" /> {busy === "share" ? "Preparando…" : "Compartir (Instagram)"}
           </button>
         )}
-        <button onClick={downloadZip} disabled={!!busy} className={canShare ? btn.ghost : btn.primary}>
+        <button onClick={downloadZip} disabled={!!busy} className={canShare ? btn.line : btn.lime}>
           <Icon name="download" /> {busy === "zip" ? "Generando…" : "Todas en PNG (ZIP)"}
         </button>
-        <button onClick={downloadPdf} disabled={!!busy} className={btn.ghost}>
+        <button onClick={downloadPdf} disabled={!!busy} className={btn.line}>
           <Icon name="download" /> {busy === "pdf" ? "Generando…" : "PDF"}
         </button>
-        <a href={staticPdf} download className={btn.ghost}>
-          PDF optimizado
-        </a>
+        {set === "dossier" && (
+          <a href={staticPdf} download className={btn.line}>
+            PDF optimizado
+          </a>
+        )}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,13 +202,13 @@ export function DossierStudio({ initialVersion, initialSet }: { initialVersion: 
               {p.node}
             </Scaled>
             <figcaption className="mt-3 flex items-center justify-between">
-              <span className="label text-mute">
+              <span className="mono text-mute">
                 {pad2(i + 1)} · {p.name}
               </span>
               <button
                 onClick={() => downloadOne(i)}
                 disabled={!!busy}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:border-ivory disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:border-pearl disabled:opacity-50"
               >
                 <Icon name="download" /> {busy === `png-${i}` ? "…" : "PNG"}
               </button>

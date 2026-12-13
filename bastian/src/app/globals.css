@@ -1,70 +1,150 @@
 @import "tailwindcss";
 
-/* Paleta y tipografías de marca — cambia aquí y se actualiza todo */
+/* Sistema visual V3 — cambia aquí y se actualiza todo */
 @theme {
-  --color-ink: #101010;
-  --color-graphite: #242424;
-  --color-ivory: #f5f3ee;
-  --color-mute: #a1a1a1;
+  --color-obsidian: #08090b;
+  --color-carbon: #15171b;
+  --color-graphite: #282b30;
+  --color-pearl: #f4f4f2;
   --color-lime: #c5ff49;
-  --color-line: rgb(245 243 238 / 0.12);
-  --color-line-dark: rgb(16 16 16 / 0.14);
+  --color-mute: #9a9da4;
+  --color-dim: #6c7078;
+  --color-line: rgb(244 244 242 / 0.12);
+  --color-line-strong: rgb(244 244 242 / 0.28);
+  --color-line-dark: rgb(8 9 11 / 0.14);
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background: var(--color-obsidian);
   }
   body {
-    background: var(--color-ink);
-    color: var(--color-ivory);
+    background: var(--color-obsidian);
+    color: var(--color-pearl);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
   ::selection {
     background: var(--color-lime);
-    color: var(--color-ink);
+    color: var(--color-obsidian);
   }
   :focus-visible {
     outline: 2px solid var(--color-lime);
     outline-offset: 3px;
   }
+  dialog::backdrop {
+    background: rgb(8 9 11 / 0.96);
+  }
 }
 
-@utility label {
+/* Detalle editorial en monoespaciada */
+@utility mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 @utility container-x {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1400px;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
     padding-inline: 2.5rem;
   }
+  @media (width >= 80rem) {
+    padding-inline: 3.5rem;
+  }
 }
 
-/* Animaciones de entrada: solo se activan si JS está listo y el
-   usuario no pidió movimiento reducido (ver RevealObserver). */
-.reveal-ready [data-reveal] {
+/* ---------- Movimiento ----------
+   Todo se activa solo cuando el JS marcó <html class="motion"> y el
+   usuario no pidió movimiento reducido. Sin JS, todo es visible. */
+.motion [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(24px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.9s var(--ease-cine),
+    transform 0.9s var(--ease-cine);
+  transition-delay: var(--d, 0ms);
 }
-.reveal-ready [data-reveal].in {
+.motion [data-reveal="clip"] {
   opacity: 1;
   transform: none;
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 1.2s var(--ease-cine);
+  transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal].in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Entrada del hero: corta y sin bloquear la carga */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.motion .rise {
+  animation: rise 1.1s var(--ease-cine) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Línea de progreso de la metodología */
+.motion [data-line] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-cine);
+}
+.motion [data-line].in {
+  transform: scaleX(1);
+}
+@media (width < 64rem) {
+  .motion [data-line] {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .motion [data-line].in {
+    transform: scaleY(1);
+  }
+}
+
+/* Detalles <details> sin marcador nativo */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Barras de scroll ocultas en tiras horizontales */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

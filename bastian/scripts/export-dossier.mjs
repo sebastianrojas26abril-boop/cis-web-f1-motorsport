@@ -7,14 +7,12 @@
      # o contra otra URL: node scripts/export-dossier.mjs https://tu-dominio.vercel.app
 
    Genera en public/:
-     dossier/completo/{con-precios,sin-precios}/NN-nombre.png   (9 piezas 1080×1350)
-     dossier/breve/{con-precios,sin-precios}/NN-nombre.png      (4 piezas)
-     dossier/bastian-dossier.pdf                (completo, con tarifas)
-     dossier/bastian-dossier-sin-precios.pdf
-     dossier/bastian-dossier-breve.pdf
-     dossier/bastian-dossier-breve-sin-precios.pdf
-     dossier/*.zip                              (PNG de cada versión)
-     og.jpg                                     (vista previa al compartir el enlace)
+     dossier/bastian-dossier.pdf                 dossier de 7 páginas, con tarifas
+     dossier/bastian-dossier-sin-precios.pdf     dossier de 7 páginas, sin tarifas
+     dossier/paginas/{con-precios,sin-precios}/NN-nombre.png
+     dossier/instagram/NN-nombre.png             4 piezas sin precios + 1 tarifario
+     dossier/bastian-instagram.zip               las 5 piezas en un ZIP
+     og.jpg                                      vista previa al compartir el enlace
 
    Además verifica cada salida: tamaño exacto de cada PNG, número de
    páginas del PDF (sin páginas en blanco) y desbordes de contenido.
@@ -34,10 +32,9 @@ const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "pu
 const OUT = path.join(PUBLIC, "dossier");
 
 const JOBS = [
-  { set: "completo", v: "precios", dir: "completo/con-precios", pdf: "bastian-dossier.pdf" },
-  { set: "completo", v: "sin-precios", dir: "completo/sin-precios", pdf: "bastian-dossier-sin-precios.pdf" },
-  { set: "breve", v: "precios", dir: "breve/con-precios", pdf: "bastian-dossier-breve.pdf" },
-  { set: "breve", v: "sin-precios", dir: "breve/sin-precios", pdf: "bastian-dossier-breve-sin-precios.pdf" },
+  { set: "dossier", v: "precios", dir: "paginas/con-precios", pdf: "bastian-dossier.pdf", count: 7 },
+  { set: "dossier", v: "sin-precios", dir: "paginas/sin-precios", pdf: "bastian-dossier-sin-precios.pdf", count: 7 },
+  { set: "instagram", v: "precios", dir: "instagram", zip: "bastian-instagram.zip", count: 5 },
 ];
 
 const problems = [];
@@ -91,8 +88,12 @@ for (const job of JOBS) {
     if (w !== 1080 || h !== 1350) problems.push(`${job.dir}/${name}: ${w}×${h}`);
     zip.file(name, buf);
   }
-  const zipName = `bastian-${job.set}-${job.v === "precios" ? "con-precios" : "sin-precios"}.zip`;
-  await writeFile(path.join(OUT, zipName), await zip.generateAsync({ type: "nodebuffer" }));
+  if (pages.length !== job.count) problems.push(`${job.dir}: ${pages.length} piezas, se esperaban ${job.count}`);
+  if (job.zip) await writeFile(path.join(OUT, job.zip), await zip.generateAsync({ type: "nodebuffer" }));
+  if (!job.pdf) {
+    console.log(`✓ ${job.dir}: ${pages.length} PNG · ${job.zip}`);
+    continue;
+  }
 
   await page.emulateMedia({ media: "print" });
   await page.pdf({
@@ -105,7 +106,7 @@ for (const job of JOBS) {
   await page.emulateMedia({ media: "screen" });
   const pdfPages = ((await readFile(path.join(OUT, job.pdf), "latin1")).match(/\/Type\s*\/Page[^s]/g) || []).length;
   if (pdfPages !== pages.length) problems.push(`${job.pdf}: ${pdfPages} páginas en el PDF, se esperaban ${pages.length}`);
-  console.log(`✓ ${job.dir}: ${pages.length} PNG · ${job.pdf} (${pdfPages} págs.) · ${zipName}`);
+  console.log(`✓ ${job.dir}: ${pages.length} PNG · ${job.pdf} (${pdfPages} págs.)`);
 }
 
 await page.setViewportSize({ width: 1200, height: 630 });

@@ -1,4 +1,4 @@
-import { contact, meeting, projects, siteUrl, videoBase } from "@/data/site";
+import { contact, meeting, projects, siteUrl, videoBase, type Project } from "@/data/site";
 
 export function whatsappHref(text?: string) {
   const n = contact.whatsapp.replace(/\D/g, "");
@@ -32,3 +32,13 @@ export const absoluteVideoHref = (id: string) => {
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 export const usd = (n: number) => `US$${n}`;
+
+/** Línea de créditos de un proyecto: categoría · participación · agencia. */
+export const projectMeta = (p: Project) =>
+  [p.category, p.role, p.via ? "vía agencia" : ""].filter(Boolean).join(" · ");
+
+export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/** Mensaje de WhatsApp para elegir un plan. */
+export const planHref = (name: string) =>
+  whatsappHref(`Hola Sebastián, me interesa el plan ${name}. ¿Podemos conversar?`);

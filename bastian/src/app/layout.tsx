@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { profile, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500"] });
 
 // Dominio para Open Graph: el de site.ts, o el de producción que da Vercel.
 const base =
   siteUrl ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
-const title = `${profile.alias} — ${profile.role} en Lima`;
-const description = `${profile.slogan.join(" ")} ${profile.valueProp} ${profile.name}, ${profile.city}.`;
+const title = `${profile.alias}. — ${profile.studio} · ${profile.city}`;
+const description = `${profile.slogan.join(" ")} ${profile.heroLine} ${profile.name}, ${profile.role.toLowerCase()} en ${profile.city}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -33,14 +34,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101010",
+  themeColor: "#08090B",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${manrope.variable} ${grotesk.variable}`}>
+    <html lang="es" className={`${inter.variable} ${grotesk.variable} ${jetbrains.variable}`}>
       <body>{children}</body>
     </html>
   );
