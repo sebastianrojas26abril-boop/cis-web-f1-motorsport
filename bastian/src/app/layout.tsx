@@ -1,26 +1,35 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
-import { profile } from "@/data/site";
+import { profile, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+// Dominio para Open Graph: el de site.ts, o el de producción que da Vercel.
+const base =
+  siteUrl ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
+const title = `${profile.alias} — ${profile.role} en Lima`;
+const description = `${profile.slogan.join(" ")} ${profile.valueProp} ${profile.name}, ${profile.city}.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: `${profile.alias} — ${profile.role}`,
-  description: `${profile.name} (${profile.alias}). ${profile.role} en ${profile.city}. ${profile.tagline}`,
+  metadataBase: new URL(base),
+  title,
+  description,
+  authors: [{ name: profile.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${profile.alias} — ${profile.role}`,
-    description: profile.tagline,
-    images: [profile.portraitWide],
+    title,
+    description,
+    url: "/",
+    siteName: profile.alias,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${profile.name} — ${profile.slogan.join(" ")}` }],
     locale: "es_PE",
     type: "website",
   },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
 export const viewport: Viewport = {

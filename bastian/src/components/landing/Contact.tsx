@@ -1,30 +1,28 @@
 import Link from "next/link";
 import { contact, dossier, meeting, profile } from "@/data/site";
 import { Icon, btn } from "@/components/ui";
-import { meetingHref, whatsappHref } from "@/lib/links";
+import { mailtoHref, meetingHref, whatsappHref } from "@/lib/links";
 
 export function Contact() {
-  const wa = whatsappHref("Hola Sebastián, vi tu propuesta audiovisual.");
   const rows = [
+    { icon: "wa" as const, label: "WhatsApp", value: contact.whatsapp, href: whatsappHref("Hola Sebastián, vi tu web y quiero conversar sobre contenido para mi marca.") },
     { icon: "ig" as const, label: "Instagram", value: contact.instagramUser, href: contact.instagramUrl },
-    { icon: "mail" as const, label: "Correo", value: contact.email, href: `mailto:${contact.email}` },
-    ...(wa ? [{ icon: "wa" as const, label: "WhatsApp", value: contact.whatsapp, href: wa }] : []),
+    { icon: "mail" as const, label: "Correo", value: contact.email, href: mailtoHref },
   ];
 
   return (
-    <section id="contacto" className="border-t border-line py-20 md:py-32">
-      <div className="container-x grid gap-14 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <p className="label mb-5 flex items-center gap-3 text-mute">
-            <span className="text-lime">08</span>
-            <span className="h-px w-8 bg-line" /> Contacto
+    <section id="contacto" className="py-20 md:py-28">
+      <div className="container-x grid gap-12 md:grid-cols-12">
+        <div className="min-w-0 md:col-span-7" data-reveal>
+          <p className="label mb-4 flex items-center gap-3 text-mute">
+            <span className="h-[2px] w-6 bg-lime" /> Contacto
           </p>
-          <h2 className="text-[3rem] leading-[0.95] font-semibold tracking-[-0.05em] md:text-8xl">
-            Hablemos
+          <h2 className="text-[2.55rem] leading-[0.95] font-semibold tracking-[-0.055em] min-[400px]:text-[3rem] md:text-8xl">
+            Hagamos algo
             <br />
-            de tu marca<span className="text-lime">.</span>
+            diferente<span className="text-lime">.</span>
           </h2>
-          <ul className="mt-12 border-t border-line">
+          <ul className="mt-10 border-t border-line">
             {rows.map((r) => (
               <li key={r.label}>
                 <a
@@ -45,34 +43,29 @@ export function Contact() {
           </ul>
         </div>
 
-        <div className="flex flex-col gap-4 md:col-span-5">
-          <div id="reunion" className="rounded-sm bg-ivory p-7 text-ink md:p-9">
+        <div className="flex min-w-0 flex-col gap-4 md:col-span-5" data-reveal>
+          <div className="rounded-[4px] bg-ivory p-7 text-ink md:p-9">
             <p className="label flex items-center gap-2 text-ink/60">
               <Icon name="meet" /> {meeting.platform} · {meeting.durationMin} min
             </p>
-            <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em]">Reunión de diagnóstico</h3>
+            <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em]">Una conversación de {meeting.durationMin} minutos</h3>
             <p className="mt-3 leading-relaxed text-ink/70">
-              Conversamos sobre tu marca, tus redes y qué necesitas publicar. Sales con una propuesta clara, sin compromiso.
+              Conozco tu marca, entiendo lo que necesitas y te presento ideas pensadas para ti. Sin compromiso.
             </p>
-            <a href={meetingHref()} className={`mt-8 w-full ${btn.dark}`}>
-              Agendar por {meeting.platform} <Icon name="arrow" />
+            <a href={meetingHref()} target="_blank" rel="noopener" className={`mt-8 w-full ${btn.dark}`}>
+              Solicitar reunión <Icon name="arrow" />
             </a>
-            {!meeting.meetingUrl && (
-              <p className="mt-3 text-xs text-ink/55">Te escribo para coordinar día y hora y te envío el enlace de Meet.</p>
-            )}
+            {!meeting.meetingUrl && <p className="mt-3 text-xs text-ink/55">Se abre WhatsApp con el mensaje listo. Coordinamos el horario y te envío el enlace de Meet.</p>}
           </div>
-
-          <div className="rounded-sm border border-line p-7">
-            <p className="label text-mute">Dossier · 6 páginas</p>
-            <p className="mt-3 leading-relaxed text-ivory/80">
-              La propuesta de {profile.alias} en formato para Instagram (1080 × 1350) y PDF.
-            </p>
+          <div className="rounded-[4px] border border-line p-7">
+            <p className="label text-mute">Dossier</p>
+            <p className="mt-3 leading-relaxed text-ivory/80">La propuesta completa de {profile.alias} en PDF (9 páginas) y en piezas para Instagram.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
-              <a href={dossier.pdfWithPrices} download className={btn.primary}>
-                <Icon name="download" /> Descargar PDF
+              <a href={dossier.pdf} download className={btn.primary}>
+                <Icon name="download" /> Descargar dossier PDF
               </a>
               <Link href="/dossier" className={btn.ghost}>
-                PNG para Instagram <Icon name="arrow" />
+                Piezas PNG <Icon name="arrow" />
               </Link>
             </div>
           </div>
@@ -84,7 +77,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line py-10">
+    <footer className="border-t border-line pt-10 pb-28 md:pb-10">
       <div className="container-x label flex flex-col gap-3 text-mute sm:flex-row sm:justify-between">
         <span>
           © {new Date().getFullYear()} {profile.name} · {profile.alias}

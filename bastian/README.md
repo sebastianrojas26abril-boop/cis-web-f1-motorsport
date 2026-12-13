@@ -1,49 +1,90 @@
-# Bastian — landing + dossier
+# Bastian. — landing + dossier (V2)
 
-Landing comercial y dossier de 6 páginas (1080 × 1350, PNG y PDF) de Sebastián Rojas, alias Bastian, realizador audiovisual y editor de video en Lima.
-Hecho con Next.js 16, Tailwind CSS 4 y TypeScript. Es una app independiente dentro de esta carpeta.
+Landing comercial, dossier PDF y piezas PNG (1080 × 1350) de Sebastián Rojas, alias Bastian, realizador audiovisual y editor de video en Lima.
+Hecho con Next.js 16, Tailwind CSS 4 y TypeScript. Es una app independiente dentro de la carpeta `bastian/`.
+
+Los tres entregables leen de **una sola fuente de datos**: `src/data/site.ts`.
 
 ## Rutas
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Landing: hero, experiencia, marcas, portafolio, servicios, metodología, tarifario, video de cortesía, contacto y reunión por Google Meet |
-| `/dossier` | Vista previa del dossier y descargas: PNG por página, todas las páginas en ZIP, PDF y Compartir, que en el móvil abre Instagram |
-| `/dossier?v=sin-precios` | Versión sin precios para el primer contacto |
-| `/dossier/print?v=precios` | Las páginas a tamaño real, una tras otra. La usa el script de exportación |
+| `/` | Landing, pensada para el link de la bio de Instagram |
+| `/dossier` | Estudio de descargas: elige Breve (4) o Completo (9) y Con o Sin tarifas. Descarga PNG por página, ZIP o PDF, o usa Compartir en el móvil |
+| `/dossier/print?set=completo&v=precios` | Páginas a tamaño real. La usa el script de exportación. `set` = `completo` o `breve`; `v` = `precios` o `sin-precios` |
+| `/dossier/print?og=1` | Imagen Open Graph de 1200 × 630 |
 
-## Editar contenido
+La landing tiene estas secciones, en orden:
 
-**Todo está en `src/data/site.ts`**: textos, cifras, marcas, proyectos, servicios, metodología, tarifas, condiciones, contacto y enlace de reunión.
-Lo que cambies ahí se actualiza a la vez en la landing y en el dossier.
+1. Hero
+2. Showreel
+3. Propuesta de valor
+4. Experiencia
+5. Selected Work, con filtros por categoría
+6. Casos
+7. Marcas
+8. Servicios
+9. Metodología
+10. Planes
+11. FAQ
+12. Video de cortesía
+13. Contacto
 
-- **Tarifas:** el arreglo `plans`. `featured: true` resalta un plan.
-- **Proyectos:** el arreglo `projects`. Los 4 primeros salen en el hero y en la página 2 del dossier. El 5.º y el 6.º salen en la página 6.
-  - Pon la imagen en `public/work/<id>.jpg`.
-  - El video se carga desde `videoBase`, tu portafolio actual.
-- **Imágenes:** el retrato está en `public/img/retrato.jpg` (formato 4:5).
-- **Reunión:** `meeting.meetingUrl` está vacío a propósito.
-  - Mientras siga vacío, el botón abre un correo prellenado para coordinar la reunión.
-  - Si pegas tu página de citas de Google Calendar, el botón lleva directo a ella.
+En el móvil hay una barra fija con WhatsApp y "Solicitar reunión".
+
+## Editar contenido: `src/data/site.ts`
+
+Cada cambio actualiza a la vez la landing, el dossier y los PNG (estos últimos después de volver a exportarlos).
+
+| Qué | Dónde |
+| --- | --- |
+| Nombre, eslogan, propuesta de valor, retrato | `profile` |
+| WhatsApp, Instagram, correo | `contact` |
+| Reunión | `meeting.meetingUrl`. Está vacío: mientras no tenga valor, "Solicitar reunión" abre WhatsApp con un mensaje prellenado. Si creas una página de citas de Google Calendar, pega su URL aquí |
+| Cifras | `stats` |
+| Proyectos | `projects`. Los 6 primeros forman el Selected Work del dossier. Cada uno necesita `public/work/<id>.jpg` (vertical 720 × 1280). El video se carga desde `videoBase` |
+| Casos | `cases`. Solo con resultados verificables |
+| Marcas y agencias | `brands` y `agencies`. Para un logo oficial, pon el archivo en `public/logos/` y añade `logo: "/logos/x.svg"` |
+| Servicios | `services` |
+| Metodología | `method` |
+| Planes | `plans`: videos, sesiones y precio. `featured: true` marca el plan recomendado |
+| Plan a medida | `customPlan` |
+| Qué incluye | `included` |
+| Condiciones | `conditions` |
+| Video de cortesía | `courtesy` |
+| FAQ | `faq` |
+| Dominio | `siteUrl`. Ponlo cuando tengas el dominio final; sirve para SEO y Open Graph |
+
+- **Showreel:** está en `public/video/showreel.mp4`, con su póster `showreel-poster.jpg`. Si lo cambias, mantenlo en H.264, vertical y por debajo de 8 MB.
 - **Colores y tipografía:** están en `src/app/globals.css` (`@theme`).
 
-## Exportar el dossier sin capturas manuales
+## Exportar dossier y PNG
 
-Hay dos formas:
+```bash
+npm run build && npm start            # terminal 1 (puerto 3000)
+npm run export:dossier                # terminal 2 (usa Playwright + Chromium)
+```
 
-1. **Desde el navegador:** entra a `/dossier` y descarga cada página en PNG, todas en ZIP o en PDF. En el móvil, **Compartir** envía las imágenes directo a Instagram.
-2. **Archivos estáticos:** se regeneran después de editar `site.ts`.
+El script genera estos archivos dentro de `public/`:
 
-   ```bash
-   npm run build && npm start          # terminal 1
-   npm run export:dossier              # terminal 2 (requiere Playwright + Chromium)
-   ```
+```
+dossier/bastian-dossier.pdf                    completo, con tarifas (9 págs.)
+dossier/bastian-dossier-sin-precios.pdf        completo, sin tarifas
+dossier/bastian-dossier-breve.pdf              breve, con tarifas (4 págs.)
+dossier/bastian-dossier-breve-sin-precios.pdf  breve, sin tarifas
+dossier/completo|breve/con-precios|sin-precios/NN-nombre.png
+dossier/bastian-{completo|breve}-{con|sin}-precios.zip
+og.jpg
+```
 
-   Genera estos archivos en `public/dossier/`:
-   - `con-precios/*.png` y `sin-precios/*.png`
-   - `bastian-dossier.pdf` y `bastian-dossier-sin-precios.pdf`
+El script también verifica lo siguiente y termina con error si algo falla:
 
-   Haz commit de esos archivos para que el botón **Descargar dossier** sirva la versión al día.
+- que cada PNG mida 1080 × 1350;
+- que cada PDF tenga el número de páginas correcto;
+- que ningún elemento se salga de la página ni choque con el pie.
+
+El PDF guarda el texto seleccionable y los enlaces activos (WhatsApp, Instagram, correo y videos).
+Haz commit de los archivos generados para que la landing sirva la versión al día.
 
 ## Desarrollo
 
@@ -54,6 +95,13 @@ npm run dev
 
 ## Despliegue en Vercel
 
-1. Crea un proyecto nuevo con este repositorio.
-2. En **Root Directory**, pon `bastian`.
-3. Framework: Next.js. No necesita variables de entorno.
+1. En Vercel: **Add New → Project** e importa este repositorio.
+2. En **Root Directory**, pon `bastian`. El framework se detecta como Next.js. No hacen falta variables de entorno.
+3. Pulsa Deploy. Vercel da HTTPS automáticamente.
+4. Opcional: en **Settings → Domains**, añade tu dominio.
+5. Pon la URL final en `siteUrl` y vuelve a desplegar.
+6. Pega esa URL en la bio de Instagram.
+
+Para actualizar después: edita `site.ts`, ejecuta `npm run export:dossier` y haz commit y push. Vercel vuelve a desplegar solo.
+
+Lo pendiente de confirmar o entregar está en `PENDIENTES.md`.

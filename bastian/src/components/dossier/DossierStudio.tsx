@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { contact, dossier, profile } from "@/data/site";
+import { contact, profile } from "@/data/site";
 import { Icon, btn } from "@/components/ui";
 import { pad2 } from "@/lib/links";
-import { PAGE_H, PAGE_W, dossierPages, type DossierVersion } from "./DossierPages";
+import { PAGE_H, PAGE_W, buildDossier, type DossierSet, type DossierVersion } from "./DossierPages";
 
-const fileName = (v: DossierVersion, i: number, name: string) =>
-  `bastian-${v === "precios" ? "" : "sin-precios-"}${pad2(i + 1)}-${name}.png`;
+const tag = (set: DossierSet, v: DossierVersion) => `${set}-${v === "precios" ? "con-precios" : "sin-precios"}`;
+const fileName = (set: DossierSet, v: DossierVersion, i: number, name: string) => `bastian-${tag(set, v)}-${pad2(i + 1)}-${name}.png`;
 
 async function renderPng(node: HTMLElement) {
   const { toPng } = await import("html-to-image");
@@ -42,18 +42,20 @@ function shareSupported() {
   return shareCache;
 }
 
-export function DossierStudio({ initialVersion }: { initialVersion: DossierVersion }) {
+export function DossierStudio({ initialVersion, initialSet }: { initialVersion: DossierVersion; initialSet: DossierSet }) {
   const [version, setVersion] = useState<DossierVersion>(initialVersion);
+  const [set, setSet] = useState<DossierSet>(initialSet);
   const [busy, setBusy] = useState<string | null>(null);
   const canShare = useSyncExternalStore(noop, shareSupported, () => false);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
-  const pages = dossierPages(version);
+  const pages = buildDossier(set, version);
 
   useEffect(() => {
     const u = new URL(window.location.href);
     u.searchParams.set("v", version);
+    u.searchParams.set("set", set);
     window.history.replaceState(null, "", u);
-  }, [version]);
+  }, [version, set]);
 
   const node = (i: number) => refs.current[i]?.querySelector<HTMLElement>("[data-dossier-page]") ?? null;
 
@@ -74,14 +76,14 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
     run(`png-${i}`, async () => {
       const n = node(i);
       if (!n) return;
-      save(await dataUrlToBlob(await renderPng(n)), fileName(version, i, pages[i].name));
+      save(await dataUrlToBlob(await renderPng(n)), fileName(set, version, i, pages[i].name));
     });
 
   const allPngs = async () => {
     const out: { name: string; blob: Blob }[] = [];
     for (let i = 0; i < pages.length; i++) {
       const n = node(i);
-      if (n) out.push({ name: fileName(version, i, pages[i].name), blob: await dataUrlToBlob(await renderPng(n)) });
+      if (n) out.push({ name: fileName(set, version, i, pages[i].name), blob: await dataUrlToBlob(await renderPng(n)) });
     }
     return out;
   };
@@ -91,7 +93,7 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
       const { default: JSZip } = await import("jszip");
       const zip = new JSZip();
       for (const f of await allPngs()) zip.file(f.name, f.blob);
-      save(await zip.generateAsync({ type: "blob" }), `bastian-dossier${version === "precios" ? "" : "-sin-precios"}.zip`);
+      save(await zip.generateAsync({ type: "blob" }), `bastian-${tag(set, version)}.zip`);
     });
 
   const downloadPdf = () =>
@@ -104,7 +106,7 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
         if (i > 0) pdf.addPage([PAGE_W, PAGE_H], "portrait");
         pdf.addImage(await renderPng(n), "PNG", 0, 0, PAGE_W, PAGE_H, undefined, "FAST");
       }
-      pdf.save(`bastian-dossier${version === "precios" ? "" : "-sin-precios"}.pdf`);
+      pdf.save(`bastian-${tag(set, version)}.pdf`);
     });
 
   const share = () =>
@@ -113,7 +115,7 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
       await navigator.share({ files, title: `Dossier ${profile.alias}` }).catch(() => {});
     });
 
-  const staticPdf = version === "precios" ? dossier.pdfWithPrices : dossier.pdfNoPrices;
+  const staticPdf = `/dossier/bastian-dossier${set === "breve" ? "-breve" : ""}${version === "precios" ? "" : "-sin-precios"}.pdf`;
 
   return (
     <div className="container-x py-10 md:py-16">
@@ -124,15 +126,34 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
           </Link>
           <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Dossier</h1>
           <p className="mt-3 max-w-lg text-mute">
-            6 páginas de 1080 × 1350 px, listas para enviar por Instagram a {contact.instagramUser}. Descarga cada página en
-            PNG, todas en ZIP o en PDF.
+            Piezas de 1080 × 1350 px para enviar por mensaje directo desde {contact.instagramUser}. Versión breve (4) para el
+            primer contacto y completa (9), con o sin tarifas. Descarga cada pieza en PNG, todas en ZIP o en PDF.
           </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Extensión">
+          {(
+            [
+              ["breve", "Breve · 4"],
+              ["completo", "Completo · 9"],
+            ] as const
+          ).map(([v, t]) => (
+            <button
+              key={v}
+              role="tab"
+              aria-selected={set === v}
+              onClick={() => setSet(v)}
+              className={`h-10 rounded-full px-4 text-sm transition-colors ${set === v ? "bg-ivory text-ink" : "text-mute hover:text-ivory"}`}
+            >
+              {t}
+            </button>
+          ))}
         </div>
         <div className="inline-flex rounded-full border border-line p-1" role="tablist" aria-label="Versión">
           {(
             [
               ["precios", "Con tarifas"],
-              ["sin-precios", "Primer contacto (sin precios)"],
+              ["sin-precios", "Sin tarifas"],
             ] as const
           ).map(([v, t]) => (
             <button
@@ -145,6 +166,7 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
               {t}
             </button>
           ))}
+        </div>
         </div>
       </div>
 
@@ -167,7 +189,7 @@ export function DossierStudio({ initialVersion }: { initialVersion: DossierVersi
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((p, i) => (
-          <figure key={`${version}-${p.name}`}>
+          <figure key={`${set}-${version}-${p.name}`}>
             <Scaled
               ref={(el) => {
                 refs.current[i] = el;

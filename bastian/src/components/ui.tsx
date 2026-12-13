@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type IconName = "arrow" | "download" | "play" | "check" | "mail" | "ig" | "wa" | "meet" | "close";
+type IconName = "arrow" | "download" | "play" | "check" | "mail" | "ig" | "wa" | "meet" | "close" | "plus";
 
 const paths: Record<IconName, ReactNode> = {
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -28,6 +28,7 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  plus: <path d="M12 5v14M5 12h14" />,
 };
 
 export function Icon({ name, className = "size-4" }: { name: IconName; className?: string }) {
@@ -55,36 +56,34 @@ export const btn = {
   ghost: `${base} border border-line text-ivory hover:border-ivory`,
   dark: `${base} bg-ink text-ivory hover:bg-graphite`,
   ghostDark: `${base} border border-line-dark text-ink hover:border-ink`,
+  light: `${base} bg-ivory text-ink hover:bg-lime`,
 };
 
 export function SectionHead({
-  index,
   kicker,
   title,
   aside,
-  dark = true,
+  light = false,
+  id,
 }: {
-  index: string;
   kicker: string;
   title: ReactNode;
   aside?: ReactNode;
-  dark?: boolean;
+  light?: boolean;
+  id?: string;
 }) {
   return (
-    <div className="mb-12 grid gap-6 md:mb-16 md:grid-cols-12 md:items-end">
+    <div className="mb-10 grid gap-5 md:mb-14 md:grid-cols-12 md:items-end" data-reveal>
       <div className="md:col-span-8">
-        <p className={`label mb-5 flex items-center gap-3 ${dark ? "text-mute" : "text-ink/60"}`}>
-          <span className={dark ? "text-lime" : "text-ink"}>{index}</span>
-          <span className={`h-px w-8 ${dark ? "bg-line" : "bg-line-dark"}`} />
+        <p className={`label mb-4 flex items-center gap-3 ${light ? "text-ink/60" : "text-mute"}`}>
+          <span className={`h-[2px] w-6 ${light ? "bg-ink" : "bg-lime"}`} />
           {kicker}
         </p>
-        <h2 className="text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance md:text-6xl">
+        <h2 id={id} className="text-[2.15rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl">
           {title}
         </h2>
       </div>
-      {aside && (
-        <div className={`text-base leading-relaxed md:col-span-4 ${dark ? "text-mute" : "text-ink/70"}`}>{aside}</div>
-      )}
+      {aside && <div className={`text-base leading-relaxed md:col-span-4 ${light ? "text-ink/70" : "text-mute"}`}>{aside}</div>}
     </div>
   );
 }
