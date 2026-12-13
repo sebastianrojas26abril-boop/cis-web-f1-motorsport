@@ -82,7 +82,7 @@ npm run dev
 
 ## Despliegue en Vercel
 
-El proyecto de Vercel es `bastian-studio`, con Root Directory `bastian` y framework Next.js; no necesita variables de entorno.
+En producción: **https://bastian-studio.vercel.app**. El proyecto de Vercel es `bastian-studio`, con Root Directory `bastian` y framework Next.js; no necesita variables de entorno.
 Para actualizar: edita `site.ts`, ejecuta `npm run export:dossier`, haz commit y push, y vuelve a desplegar.
 
 ## Versión HTML de un solo archivo

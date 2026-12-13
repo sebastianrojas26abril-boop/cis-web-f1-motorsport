@@ -38,7 +38,7 @@ export const professional = {
 
 /* URL pública de la web una vez desplegada. Con ella el PDF enlaza
    también los videos alojados en este sitio (Sun Warriors). */
-export const siteUrl: string = "";
+export const siteUrl: string = "https://bastian-studio.vercel.app";
 
 export const contact = {
   instagramUser: "@bastian.rojaz",
