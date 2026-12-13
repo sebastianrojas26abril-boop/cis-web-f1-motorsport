@@ -4,56 +4,61 @@ import { liveSessions, projects, sectors, type Sector } from "@/data/site";
 import { brandLabel, pad2, sectorHref } from "@/lib/links";
 import { Icon, Kicker } from "@/components/ui";
 
-/* Tres composiciones de collage que se alternan (A, B, C) para que
-   ningún sector se vea igual al anterior. Cada pieza: posición y tamaño
-   en % de la caja, giro y si lleva marco de papel. */
-type Piece = { l: number; t: number; w: number; h: number; r?: number; frame?: boolean; tape?: boolean };
-const compositions: { box: string; pieces: Piece[] }[] = [
+/* Composiciones de collage. Todos los fotogramas son verticales (9:16,
+   de reels), así que cada pieza conserva ese formato y se muestra
+   completa, sin recortes. Cada pieza se define por su posición (l, t) y
+   su ancho (w), en % de la caja; la altura la da la proporción 9:16.
+   Con la proporción de la caja (A = ancho/alto), la altura de una pieza
+   en % del alto es w × 16/9 × A: los valores están elegidos para que
+   todo quepa. A y B se alternan junto al texto; C es la fila ancha bajo
+   el título (desde tablet; en el móvil usa A). */
+type Piece = { l: number; t: number; w: number; r?: number; frame?: boolean; tape?: boolean };
+type Composition = { box: string; sizes: [string, string]; pieces: Piece[] };
+const compositions: Composition[] = [
   {
-    box: "aspect-[4/3] md:aspect-[7/5]",
+    box: "aspect-[5/4]",
+    sizes: ["(min-width: 768px) 24vw, 42vw", "(min-width: 768px) 18vw, 32vw"],
     pieces: [
-      { l: 0, t: 0, w: 70, h: 86 },
-      { l: 56, t: 30, w: 40, h: 66, r: 4, frame: true, tape: true },
-      { l: 6, t: 66, w: 22, h: 32, r: -6, frame: true },
+      { l: 2, t: 2, w: 40 },
+      { l: 37, t: 14, w: 31, r: 4, frame: true, tape: true },
+      { l: 70, t: 38, w: 26, r: -5, frame: true },
     ],
   },
   {
-    box: "aspect-[4/3] md:aspect-[6/5]",
+    box: "aspect-[5/4]",
+    sizes: ["(min-width: 768px) 24vw, 42vw", "(min-width: 768px) 18vw, 32vw"],
     pieces: [
-      { l: 30, t: 0, w: 50, h: 100 },
-      { l: 0, t: 44, w: 44, h: 50, r: -3, frame: true },
-      { l: 72, t: 8, w: 26, h: 34, r: 6, frame: true, tape: true },
+      { l: 31, t: 4, w: 40 },
+      { l: 3, t: 32, w: 28, r: -4, frame: true },
+      { l: 72, t: 2, w: 25, r: 5, frame: true, tape: true },
     ],
   },
   {
-    box: "aspect-[16/10] md:aspect-[21/8]",
+    box: "aspect-[2/1]",
+    sizes: ["(min-width: 768px) 26vw, 40vw", "(min-width: 768px) 24vw, 36vw"],
     pieces: [
-      { l: 0, t: 22, w: 40, h: 78 },
-      { l: 42, t: 12, w: 24, h: 88, frame: true },
-      { l: 68, t: 0, w: 32, h: 100, r: 2 },
+      { l: 6, t: 18, w: 22, r: -2 },
+      { l: 36, t: 2, w: 25, frame: true, tape: true },
+      { l: 69, t: 12, w: 22, r: 3, frame: true },
     ],
   },
 ];
 
-function Collage({ s, v }: { s: Sector; v: number }) {
-  const c = compositions[v];
+function Collage({ s, c }: { s: Sector; c: Composition }) {
   return (
     <div className={`relative ${c.box}`}>
       {c.pieces.map((p, i) => (
         <div
           key={i}
-          className={`absolute transition-transform duration-[1.2s] ease-[var(--ease-cine)] ${i === 0 ? "group-hover:scale-[1.025]" : "group-hover:-translate-y-1.5"}`}
-          style={{ left: `${p.l}%`, top: `${p.t}%`, width: `${p.w}%`, height: `${p.h}%`, rotate: p.r ? `${p.r}deg` : undefined, zIndex: i }}
+          className={`absolute aspect-[9/16] transition-transform duration-[1.2s] ease-[var(--ease-cine)] ${i === 0 ? "group-hover:scale-[1.025]" : "group-hover:-translate-y-1.5"}`}
+          style={{ left: `${p.l}%`, top: `${p.t}%`, width: `${p.w}%`, rotate: p.r ? `${p.r}deg` : undefined, zIndex: i }}
         >
-          <div className={`relative h-full w-full overflow-hidden bg-graphite ${p.frame ? "border-[5px] border-pearl shadow-[0_24px_40px_-24px_rgb(8_9_11/0.6)] md:border-8" : ""}`}>
-            <Image
-              src={s.images[i]}
-              alt=""
-              fill
-              sizes={i === 0 ? "(min-width: 768px) 45vw, 70vw" : "(min-width: 768px) 22vw, 40vw"}
-              className="object-cover"
-              style={{ objectPosition: "50% 38%" }}
-            />
+          <div
+            className={`relative h-full w-full overflow-hidden bg-graphite ${
+              p.frame ? "border-[5px] border-pearl shadow-[0_24px_40px_-24px_rgb(8_9_11/0.6)] md:border-8" : "shadow-[0_30px_50px_-30px_rgb(8_9_11/0.55)]"
+            }`}
+          >
+            <Image src={s.images[i]} alt="" fill sizes={c.sizes[i === 0 ? 0 : 1]} className="object-cover" style={{ objectPosition: "50% 30%" }} />
           </div>
           {p.tape && <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-14 -translate-x-1/2 rotate-[-8deg] bg-lime/90 md:h-6 md:w-20" />}
         </div>
@@ -89,7 +94,12 @@ function SectorBlock({ s, i }: { s: Sector; i: number }) {
         <h3 className="relative z-10 -mb-[0.12em] max-w-[62%] font-display text-[11vw] leading-[0.88] font-semibold tracking-[-0.06em] md:max-w-[44%] md:text-[5.6vw] 2xl:text-[5rem]">
           {s.name}
         </h3>
-        <Collage s={s} v={v} />
+        <div className="md:hidden">
+          <Collage s={s} c={compositions[0]} />
+        </div>
+        <div className="hidden md:block">
+          <Collage s={s} c={compositions[2]} />
+        </div>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
           <div>
             {head}
@@ -104,7 +114,7 @@ function SectorBlock({ s, i }: { s: Sector; i: number }) {
   return (
     <Link href={sectorHref(s.slug)} className="group grid items-center gap-7 md:grid-cols-12 md:gap-10" aria-label={`Ver trabajos de ${s.name}`} data-reveal>
       <div className={v === 0 ? "md:col-span-7" : "md:col-span-7 md:col-start-6 md:row-start-1"}>
-        <Collage s={s} v={v} />
+        <Collage s={s} c={compositions[v]} />
       </div>
       <div className={v === 0 ? "md:col-span-4 md:col-start-9" : "md:col-span-4 md:col-start-1 md:row-start-1"}>
         {head}

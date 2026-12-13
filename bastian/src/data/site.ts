@@ -61,31 +61,32 @@ export const stats = [
    La landing presenta la experiencia por industria; cada sector enlaza
    a /trabajos?sector=<slug>, donde están los proyectos detallados.
    brands = marcas con material en el portafolio (* = vía agencia).
-   images = fotogramas reales del collage (el primero es el principal). */
+   images = fotogramas reales del collage, verticales 9:16 (el primero es el
+   principal y es también el de la página Sectores del dossier). */
 export const sectors = [
   {
     slug: "automotriz",
     name: "Automotriz",
     brands: ["F1 Motorsport", "Mitsubishi", "FUSO"],
-    images: ["/work/automotriz-f1-motorsport-3.jpg", "/work/automotriz-mitsubishi-3.jpg", "/img/division-production.jpg"],
+    images: ["/work/automotriz-f1-motorsport-3.jpg", "/work/automotriz-mitsubishi-3.jpg", "/work/automotriz-fuso-1.jpg"],
   },
   {
     slug: "fitness-y-deportes",
     name: "Fitness y deportes",
     brands: ["Sun Warriors", "Másquefútbol"],
-    images: ["/work/fitness-sun-warriors-1.jpg", "/img/casos/mqf-clip-1.jpg", "/img/division-social.jpg"],
+    images: ["/work/fitness-sun-warriors-1.jpg", "/img/casos/mqf-clip-1.jpg", "/img/casos/mqf-clip-2.jpg"],
   },
   {
     slug: "gastronomia",
     name: "Gastronomía",
     brands: ["Timbó", "Decantorino", "Qchurros"],
-    images: ["/work/gastronomia-timbo-2.jpg", "/work/gastronomia-timbo-4.jpg", "/work/gastronomia-qchurros-4.jpg"],
+    images: ["/work/gastronomia-timbo-4.jpg", "/work/gastronomia-decantorino-2.jpg", "/work/gastronomia-qchurros-2.jpg"],
   },
   {
     slug: "creadores-y-medios",
     name: "Creadores y medios",
     brands: ["+QTV", "Teisters"],
-    images: ["/img/casos/mvp-1-7m.jpg", "/work/gastronomia-teisters-5.jpg", "/img/casos/mqf-clip-2.jpg"],
+    images: ["/img/casos/mvp-1-7m.jpg", "/work/gastronomia-teisters-5.jpg", "/work/gastronomia-teisters-4.jpg"],
   },
   {
     slug: "producto-y-publicidad",
@@ -103,7 +104,7 @@ export const sectors = [
     slug: "eventos-y-musica",
     name: "Eventos y música",
     brands: ["Travex", "Camifest", "Wave Sessions"],
-    images: ["/work/eventos-travex-1.jpg", "/work/eventos-camifest-1.jpg", "/work/eventos-tiaudio-1.jpg"],
+    images: ["/work/eventos-travex-1.jpg", "/work/eventos-tiaudio-1.jpg", "/work/eventos-costagas-1.jpg"],
   },
 ] as const;
 export type Sector = (typeof sectors)[number];
