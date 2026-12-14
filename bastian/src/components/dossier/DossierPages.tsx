@@ -159,16 +159,9 @@ function Hello(p: P) {
 /* ---------- 02 · Sectores ----------
    Collage de 7 piezas de tamaños distintos (cuadrícula 12 × 6).
    Cada pieza enlaza a su sector en el portafolio. */
-const tiles = [
-  "col-[1/7] row-[1/3]",
-  "col-[7/10] row-[1/4]",
-  "col-[10/13] row-[1/3]",
-  "col-[1/4] row-[3/7]",
-  "col-[4/7] row-[3/7]",
-  "col-[10/13] row-[3/7]",
-  "col-[7/10] row-[4/7]",
-];
-
+/* Los fotogramas son verticales (9:16): cada sector va en una tarjeta
+   del mismo formato, así la imagen se ve completa. Cuatro columnas y dos
+   filas; el octavo hueco es el acceso al portafolio completo. */
 function Sectors(p: P) {
   return (
     <Page {...p} tone="light">
@@ -178,20 +171,29 @@ function Sectors(p: P) {
         <span className="text-obsidian/35">Una visión creativa.</span>
       </h2>
 
-      <div className="mt-[40px] mb-[24px] grid min-h-0 flex-1 grid-cols-12 grid-rows-6 gap-[12px]">
+      <div className="mt-auto grid grid-cols-4 gap-[12px]">
         {sectors.map((s, i) => (
-          <a key={s.slug} href={sectorHref(s.slug, true)} className={`relative block overflow-hidden bg-graphite ${tiles[i]}`}>
-            <img src={s.images[0]} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 35%" }} />
-            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-obsidian/85 to-transparent" />
-            <div className="absolute inset-x-[16px] bottom-[16px] text-pearl">
+          <a key={s.slug} href={sectorHref(s.slug, true)} className="relative block aspect-[9/16] overflow-hidden bg-graphite">
+            <img src={s.images[0]} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 30%" }} />
+            <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-obsidian from-25% via-obsidian/70 to-transparent" />
+            <div className="absolute inset-x-[14px] bottom-[14px] text-pearl">
               <Mono className="block text-lime">{pad2(i + 1)}</Mono>
-              <p className="mt-[6px] font-display text-[32px] leading-[0.95] font-semibold tracking-[-0.04em]">{s.name}</p>
-              <p className="mt-[6px] text-[20px] leading-tight text-pearl/75">{s.brands.slice(0, 2).map(brandLabel).join(" · ")}</p>
+              <p className="mt-[6px] font-display text-[28px] leading-[0.95] font-semibold tracking-[-0.04em]">{s.name}</p>
+              <p className="mt-[6px] text-[17px] leading-tight text-pearl/75">{s.brands.slice(0, 2).map(brandLabel).join(" · ")}</p>
             </div>
           </a>
         ))}
+        <a href={sectorHref(undefined, true)} className="relative flex aspect-[9/16] flex-col justify-between bg-lime p-[18px] text-obsidian">
+          <Mono className="block">Portafolio</Mono>
+          <div>
+            <p className="font-display text-[34px] leading-[0.92] font-semibold tracking-[-0.05em]">
+              Ver todos los trabajos
+            </p>
+            <span className="mt-[18px] grid size-[52px] place-items-center rounded-full bg-obsidian text-[26px] text-lime">→</span>
+          </div>
+        </a>
       </div>
-      <div className="mb-[24px] flex justify-between text-obsidian/55">
+      <div className="mt-[16px] mb-[24px] flex justify-between text-obsidian/55">
         <Mono>* Vía Raw Creative Studio</Mono>
         <Mono>{host}/trabajos</Mono>
       </div>
