@@ -46,7 +46,7 @@ export const btn = {
 /** Encabezado de sección: índice en monoespaciada + título editorial. */
 export function Kicker({ index, children, dark = false }: { index: string; children: ReactNode; dark?: boolean }) {
   return (
-    <p className={`mono flex items-center gap-3 ${dark ? "text-obsidian/55" : "text-mute"}`}>
+    <p className={`mono flex items-center gap-3 ${dark ? "text-obsidian/65" : "text-mute"}`}>
       <span className={dark ? "text-obsidian" : "text-lime"}>{index}</span>
       <span className={`h-px w-8 ${dark ? "bg-obsidian/30" : "bg-line-strong"}`} />
       {children}

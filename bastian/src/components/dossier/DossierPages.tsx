@@ -68,7 +68,7 @@ const grain = (
 
 /** Marco común: cabecera y pie. `bleed` va detrás, a sangre. */
 function Page({ label, section, tone = "dark", bleed, children }: P & { bleed?: ReactNode; children: ReactNode }) {
-  const soft = tone === "dark" ? "text-pearl/55" : "text-obsidian/55";
+  const soft = tone === "dark" ? "text-pearl/68" : "text-obsidian/65";
   return (
     <div data-dossier-page style={{ width: PAGE_W, height: PAGE_H }} className={`relative flex flex-col overflow-hidden font-sans ${bg[tone]}`}>
       {bleed}
@@ -193,7 +193,7 @@ function Sectors(p: P) {
           </div>
         </a>
       </div>
-      <div className="mt-[16px] mb-[24px] flex justify-between text-obsidian/55">
+      <div className="mt-[16px] mb-[24px] flex justify-between text-obsidian/65">
         <Mono>* Vía Raw Creative Studio</Mono>
         <Mono>{host}/trabajos</Mono>
       </div>
@@ -227,7 +227,7 @@ function ServicesPage(p: P) {
 
       <div className="mt-auto mb-[30px] grid grid-cols-[1fr_1.1fr] gap-[44px]">
         <div>
-          <Mono className="text-pearl/50">Resultados verificables</Mono>
+          <Mono className="text-pearl/62">Resultados verificables</Mono>
           {results.map((r) => (
             <div key={r.brand} className="mt-[12px]">
               <p className="font-display text-[66px] leading-none font-semibold tracking-[-0.06em] text-lime">{r.metric.value}</p>
@@ -236,12 +236,12 @@ function ServicesPage(p: P) {
               </p>
             </div>
           ))}
-          <p className="mt-[14px] text-[20px] leading-snug text-pearl/45">Resultados de cada canal y su equipo; mi parte, la edición de clips.</p>
+          <p className="mt-[14px] text-[20px] leading-snug text-pearl/65">Resultados de cada canal y su equipo; mi parte, la edición de clips.</p>
         </div>
         <div>
-          <Mono className="text-pearl/50">Marcas</Mono>
+          <Mono className="text-pearl/62">Marcas</Mono>
           <p className="mt-[14px] font-display text-[24px] leading-[1.3] tracking-[-0.02em] text-pearl/90">{allBrands.map(brandLabel).join(" / ")}</p>
-          <p className="mt-[14px] text-[20px] leading-snug text-pearl/45">
+          <p className="mt-[14px] text-[20px] leading-snug text-pearl/65">
             * Vía {agencies[0]}. También con {agencies[1]}.
           </p>
         </div>
@@ -291,11 +291,11 @@ function Rates(p: P) {
 
       <div className="mt-auto mb-[28px] grid grid-cols-2 gap-[40px] text-[20px] leading-[1.38]">
         <div>
-          <Mono className="text-obsidian/55">Incluido</Mono>
+          <Mono className="text-obsidian/65">Incluido</Mono>
           <p className="mt-[10px]">{included.join(" · ")}.</p>
         </div>
         <div>
-          <Mono className="text-obsidian/55">Condiciones</Mono>
+          <Mono className="text-obsidian/65">Condiciones</Mono>
           <p className="mt-[10px]">{[conditions[0], conditions[1], ...publishedTerms].join(" ")}</p>
           <p className="mt-[6px] text-obsidian/60">{conditions[2]}</p>
         </div>
@@ -347,7 +347,7 @@ function Talk(p: P) {
         </p>
         {rows.map(([k, v, href]) => (
           <a key={k} href={href} className="flex items-baseline justify-between gap-[24px] border-t border-line py-[10px]">
-            <Mono className="text-pearl/50">{k}</Mono>
+            <Mono className="text-pearl/62">{k}</Mono>
             <span className="text-[24px]">{v}</span>
           </a>
         ))}

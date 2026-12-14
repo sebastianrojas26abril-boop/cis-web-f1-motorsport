@@ -72,13 +72,13 @@ function SectorBlock({ s, i }: { s: Sector; i: number }) {
   const count = projects.filter((p) => p.category === s.name).length + (s.slug === "eventos-y-musica" ? liveSessions.length : 0);
   const head = (
     <div className="flex items-baseline gap-3">
-      <span className="mono text-obsidian/45">
+      <span className="mono text-obsidian/62">
         {pad2(i + 1)} / {pad2(sectors.length)}
       </span>
-      <span className="mono text-obsidian/45">· {count} {count === 1 ? "pieza" : "piezas"}</span>
+      <span className="mono text-obsidian/62">· {count} {count === 1 ? "pieza" : "piezas"}</span>
     </div>
   );
-  const brandsLine = <p className="mt-3 text-[0.95rem] text-obsidian/60">{s.brands.map(brandLabel).join(" · ")}</p>;
+  const brandsLine = <p className="mt-3 text-base text-obsidian/70 md:text-[0.95rem]">{s.brands.map(brandLabel).join(" · ")}</p>;
   const more = (
     <span className="mt-6 inline-flex items-center gap-3 font-medium">
       <span className="grid size-10 place-items-center rounded-full bg-obsidian text-pearl transition-colors group-hover:bg-lime group-hover:text-obsidian">
@@ -141,19 +141,19 @@ export function Universe() {
               <span className="text-obsidian/35">Una visión creativa.</span>
             </h2>
           </div>
-          <p className="mono text-obsidian/50 md:col-span-3 md:justify-self-end md:text-right">
+          <p className="mono text-obsidian/62 md:col-span-3 md:justify-self-end md:text-right">
             {sectors.length} sectores · {projects.length + liveSessions.length} piezas
           </p>
         </div>
 
-        <div className="mt-20 space-y-24 md:mt-28 md:space-y-36">
+        <div className="mt-20 space-y-[5.1rem] md:mt-28 md:space-y-[7.65rem]">
           {sectors.map((s, i) => (
             <SectorBlock key={s.slug} s={s} i={i} />
           ))}
         </div>
 
         <div className="mt-20 flex flex-col gap-4 border-t border-obsidian/15 pt-6 md:mt-28 md:flex-row md:items-center md:justify-between">
-          <p className="mono text-obsidian/50">* A través de Raw Creative Studio</p>
+          <p className="mono text-obsidian/62">* A través de Raw Creative Studio</p>
           <Link href={sectorHref()} className="mono inline-flex items-center gap-2 text-obsidian hover:underline">
             Ver portafolio completo <Icon name="arrow" className="size-3.5" />
           </Link>

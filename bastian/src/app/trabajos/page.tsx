@@ -46,8 +46,8 @@ function Tile({ p }: { p: Project }) {
           </span>
         </span>
         <span className="mt-3 block font-display text-lg leading-tight font-medium tracking-[-0.02em]">{p.brand}</span>
-        <span className="block text-sm text-mute">{p.title}</span>
-        <span className="mono mt-1 block text-[0.5625rem] text-dim">{projectMeta(p)}</span>
+        <span className="block text-[0.9375rem] text-pearl/78 md:text-sm">{p.title}</span>
+        <span className="mono mt-1 block text-[0.6875rem] text-mute">{projectMeta(p)}</span>
       </a>
     </li>
   );
@@ -81,9 +81,9 @@ function SectorSection({ s, i }: { s: Sector; i: number }) {
               Resultado verificable · {r.brand} — {r.program}
             </p>
             <p className="mt-3 font-display text-[3.2rem] leading-none font-semibold tracking-[-0.06em] text-lime md:text-[5.5rem]">{r.metric.value}</p>
-            <p className="mono mt-2 text-pearl/70">{r.metric.label}</p>
+            <p className="mono mt-2 text-pearl/78">{r.metric.label}</p>
             <p className="mt-5 max-w-xl leading-relaxed text-pearl/80">{r.work}</p>
-            <p className="mt-2 max-w-xl text-sm text-mute">{r.credit}</p>
+            <p className="mt-2 max-w-xl text-[0.9375rem] text-pearl/78 md:text-sm">{r.credit}</p>
             {r.link && (
               <External href={r.link} className="mono mt-4 inline-flex items-center gap-2 text-pearl hover:text-lime">
                 Ver publicación original ↗
@@ -114,7 +114,7 @@ function SectorSection({ s, i }: { s: Sector; i: number }) {
                   </span>
                 </span>
                 <span className="mt-3 block font-display text-lg font-medium tracking-[-0.02em]">{v.title}</span>
-                <span className="mono mt-1 block text-[0.5625rem] text-dim">{v.brand} · música en vivo</span>
+                <span className="mono mt-1 block text-[0.6875rem] text-mute">{v.brand} · música en vivo</span>
               </a>
             </li>
           ))}
@@ -173,7 +173,7 @@ export default async function Trabajos({ searchParams }: { searchParams: Promise
               <Link
                 href={sectorHref()}
                 aria-current={!active ? "page" : undefined}
-                className="mono flex h-9 items-center rounded-full border border-line px-4 text-pearl/70 hover:text-pearl aria-[current]:border-pearl aria-[current]:bg-pearl aria-[current]:text-obsidian"
+                className="mono flex h-9 items-center rounded-full border border-line px-4 text-pearl/78 hover:text-pearl aria-[current]:border-pearl aria-[current]:bg-pearl aria-[current]:text-obsidian"
               >
                 Todos <span className="ml-1.5 opacity-50">{total}</span>
               </Link>
@@ -183,7 +183,7 @@ export default async function Trabajos({ searchParams }: { searchParams: Promise
                 <Link
                   href={sectorHref(s.slug)}
                   aria-current={active?.slug === s.slug ? "page" : undefined}
-                  className="mono flex h-9 items-center rounded-full border border-line px-4 text-pearl/70 hover:text-pearl aria-[current]:border-lime aria-[current]:bg-lime aria-[current]:text-obsidian"
+                  className="mono flex h-9 items-center rounded-full border border-line px-4 text-pearl/78 hover:text-pearl aria-[current]:border-lime aria-[current]:bg-lime aria-[current]:text-obsidian"
                 >
                   {s.name} <span className="ml-1.5 opacity-50">{countOf(s)}</span>
                 </Link>
@@ -203,7 +203,7 @@ export default async function Trabajos({ searchParams }: { searchParams: Promise
             </p>
             <div className="flex flex-wrap items-center gap-5">
               {active && (
-                <Link href={sectorHref()} className="mono text-pearl/70 hover:text-pearl">
+                <Link href={sectorHref()} className="mono text-pearl/78 hover:text-pearl">
                   Ver todos los sectores
                 </Link>
               )}

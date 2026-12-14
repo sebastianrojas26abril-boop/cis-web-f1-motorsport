@@ -28,7 +28,7 @@ export function Services() {
               <h3 className="font-display text-[2.1rem] leading-[0.95] font-medium tracking-[-0.05em] transition-colors group-hover:text-lime md:col-span-6 md:text-[4.2rem]">
                 {s.name}
               </h3>
-              <p className="max-w-sm text-pearl/70 md:col-span-5 md:justify-self-end">
+              <p className="max-w-sm text-pearl/78 md:col-span-5 md:justify-self-end">
                 {s.line}
                 {s.status && <span className="mono mt-3 block w-max border border-lime/60 px-2 py-1 text-lime">{s.status}</span>}
               </p>
@@ -41,7 +41,7 @@ export function Services() {
           <p className="mono text-mute md:col-span-3">También con</p>
           <p className="font-display text-2xl leading-snug tracking-[-0.03em] text-pearl/85 md:col-span-9 md:text-4xl">
             {moreBrands.map(brandLabel).join(" / ")}
-            <span className="text-pearl/35"> — a través de {agencies.join(" y ")}.</span>
+            <span className="text-pearl/55"> — a través de {agencies.join(" y ")}.</span>
           </p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export function Plans() {
               mensuales.
             </h2>
           </div>
-          <p className="max-w-xs text-obsidian/70 md:col-span-4 md:justify-self-end">{pricingNote}</p>
+          <p className="max-w-xs text-obsidian/78 md:col-span-4 md:justify-self-end">{pricingNote}</p>
         </div>
 
         <ul className="mt-14 grid border-t-2 border-obsidian md:mt-20 md:grid-cols-3">
@@ -84,13 +84,13 @@ export function Plans() {
               </p>
               <p className="mt-2 md:mt-6">
                 <span className="font-display text-[4.6rem] leading-[0.8] font-semibold tracking-[-0.07em] md:text-[7.5rem]">{pad2(p.videos)}</span>
-                <span className={`mono mt-3 block ${p.featured ? "text-pearl/60" : "text-obsidian/60"}`}>
+                <span className={`mono mt-3 block ${p.featured ? "text-pearl/70" : "text-obsidian/70"}`}>
                   videos al mes · {p.sessions} {p.sessions === 1 ? "sesión" : "sesiones"}
                 </span>
               </p>
               <p className="text-right md:mt-10 md:text-left">
                 <span className={`font-display text-3xl font-semibold tracking-[-0.04em] md:text-[2.6rem] ${p.featured ? "text-lime" : ""}`}>{usd(p.price)}</span>
-                <span className={`ml-1 text-sm ${p.featured ? "text-pearl/60" : "text-obsidian/60"}`}>/mes</span>
+                <span className={`ml-1 text-sm ${p.featured ? "text-pearl/70" : "text-obsidian/70"}`}>/mes</span>
               </p>
             </li>
           ))}
@@ -100,7 +100,7 @@ export function Plans() {
           <details className="group/v border-b border-obsidian/20">
             <summary className="flex cursor-pointer items-center justify-between gap-6 py-5">
               <span className="font-display text-xl font-medium tracking-[-0.03em] md:text-2xl">
-                Más volumen <span className="text-obsidian/50">— Premium, Elite y Custom</span>
+                Más volumen <span className="text-obsidian/62">— Premium, Elite y Custom</span>
               </span>
               <Icon name="plus" className="size-5 shrink-0 transition-transform duration-500 group-open/v:rotate-45" />
             </summary>
@@ -108,14 +108,14 @@ export function Plans() {
               {[...volumePlans, null].map((p) => (
                 <li key={p?.name ?? "custom"} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 border-t border-obsidian/15 py-4 md:grid-cols-[14rem_1fr_auto]">
                   <span className="font-display text-xl font-medium tracking-[-0.02em]">{p ? p.name : customPlan.name}</span>
-                  <span className="mono order-3 col-span-2 text-obsidian/60 md:order-none md:col-span-1">
+                  <span className="mono order-3 col-span-2 text-obsidian/70 md:order-none md:col-span-1">
                     {p ? `${p.videos} videos · ${p.sessions} sesiones` : customPlan.detail}
                   </span>
                   <span className="text-right font-display text-xl font-semibold tracking-[-0.03em]">
                     {p ? (
                       <>
                         {usd(p.price)}
-                        <span className="ml-1 text-sm font-normal text-obsidian/60">/mes</span>
+                        <span className="ml-1 text-sm font-normal text-obsidian/70">/mes</span>
                       </>
                     ) : (
                       <span className="text-base">{customPlan.price}</span>
@@ -133,11 +133,11 @@ export function Plans() {
             </summary>
             <div className="grid gap-8 pb-8 md:grid-cols-2 md:gap-16">
               <div>
-                <p className="mono text-obsidian/55">Incluido en todos los planes</p>
+                <p className="mono text-obsidian/65">Incluido en todos los planes</p>
                 <p className="mt-3 leading-relaxed">{included.join(" · ")}.</p>
               </div>
               <div>
-                <p className="mono text-obsidian/55">Condiciones</p>
+                <p className="mono text-obsidian/65">Condiciones</p>
                 <ul className="mt-3 space-y-1.5 leading-relaxed">
                   {[...conditions, ...publishedTerms].map((c) => (
                     <li key={c}>— {c}</li>

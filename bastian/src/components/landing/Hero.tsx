@@ -22,7 +22,7 @@ function Portrait() {
             </span>
           </>
         )}
-        <span className="mono absolute top-[7cqw] left-[7cqw] text-[max(0.5rem,5cqw)] text-obsidian/70">S.R. — 2026</span>
+        <span className="mono absolute top-[7cqw] left-[7cqw] text-[max(0.5rem,5cqw)] text-obsidian/78">S.R. — 2026</span>
       </div>
       {/* Cinta adhesiva del collage */}
       <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-6 bg-pearl/85 md:-top-4 md:h-8 md:w-28" />
@@ -34,7 +34,7 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-obsidian pt-20 md:pt-24">
       <div className="container-x">
-        <div className="mono rise flex items-start justify-between gap-6 text-pearl/55">
+        <div className="mono rise flex items-start justify-between gap-6 text-pearl/68">
           <p>Portafolio · 2026</p>
           <p className="text-right">
             Realizador audiovisual
@@ -68,7 +68,7 @@ export function Hero() {
           </p>
           <div className="rise md:col-span-5 md:col-start-8" style={{ ["--d" as string]: "440ms" }}>
             <p className="max-w-md text-[1.0625rem] leading-relaxed text-pearl/80">{profile.intro}</p>
-            <p className="mono mt-4 text-pearl/45">
+            <p className="mono mt-4 text-pearl/65">
               {profile.name} · {profile.city}.
             </p>
             <a href="#universo" className={`${btn.lime} mt-7`}>
@@ -88,7 +88,7 @@ export function Hero() {
                 <span className="block font-display text-[8.6vw] leading-none font-semibold tracking-[-0.06em] md:text-[6.2vw] 2xl:text-[5.5rem]">
                   {s.value}
                 </span>
-                <span className="mono mt-2 block text-[0.5625rem] leading-snug text-obsidian/70 md:mt-3 md:text-[0.6875rem]">{s.label}</span>
+                <span className="mono mt-2 block text-[0.6875rem] leading-snug text-obsidian/78 md:mt-3 md:text-[0.6875rem]">{s.label}</span>
               </dd>
             </div>
           ))}

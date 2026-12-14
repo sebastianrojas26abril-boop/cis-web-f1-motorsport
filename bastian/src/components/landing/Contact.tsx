@@ -22,17 +22,17 @@ export function Contact() {
         <div className="mt-12 grid gap-14 md:mt-20 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-6" data-reveal>
             <p className="font-display text-2xl leading-snug tracking-[-0.03em] md:text-[2rem]">{closing.lead}</p>
-            <p className="mt-4 max-w-md leading-relaxed text-pearl/65">{closing.meet}</p>
+            <p className="mt-4 max-w-md leading-relaxed text-pearl/75">{closing.meet}</p>
             <External href={meetingHref()} className={`${btn.lime} mt-8`}>
               {closing.cta} <Icon name="arrow" />
             </External>
-            <p className="mt-10 flex max-w-md gap-3 text-sm leading-relaxed text-pearl/60">
+            <p className="mt-10 flex max-w-md gap-3 text-[0.9375rem] leading-relaxed md:text-sm text-pearl/70">
               <span aria-hidden className="mt-1.5 size-2 shrink-0 rotate-45 bg-lime" />
               {courtesy.line}
             </p>
           </div>
 
-          <ul className="text-[0.95rem] md:col-span-5 md:col-start-8" data-reveal>
+          <ul className="text-base md:col-span-5 md:text-[0.95rem] md:col-start-8" data-reveal>
             <li>
               <External href={contact.instagramUrl} className={`${row} border-t`}>
                 <span className="mono text-mute">Instagram</span>

@@ -24,7 +24,7 @@ export function Nav() {
           <ul className="hidden items-center gap-8 md:flex">
             {landingLinks.map(([label, href]) => (
               <li key={href}>
-                <Link href={href} className="mono text-pearl/65 transition-colors hover:text-pearl">
+                <Link href={href} className="mono text-pearl/75 transition-colors hover:text-pearl">
                   {label}
                 </Link>
               </li>
@@ -66,7 +66,7 @@ export function Player() {
     >
       <div data-p-backdrop className="flex h-full flex-col">
         <div className="container-x flex h-16 shrink-0 items-center justify-between gap-4">
-          <span data-p-count className="mono text-pearl/60" />
+          <span data-p-count className="mono text-pearl/70" />
           <button type="button" data-p-close className="grid size-11 place-items-center rounded-full bg-pearl text-obsidian hover:bg-lime" aria-label="Cerrar">
             <Icon name="close" />
           </button>
@@ -94,7 +94,7 @@ export function Player() {
         <div className="container-x flex shrink-0 items-end justify-between gap-6 py-5">
           <div className="min-w-0">
             <p data-p-title className="truncate font-display text-lg font-medium tracking-[-0.02em] md:text-2xl" />
-            <p data-p-meta className="mono mt-1 text-pearl/60" />
+            <p data-p-meta className="mono mt-1 text-pearl/70" />
           </div>
           <p className="mono hidden shrink-0 text-dim md:block">← → para navegar · Esc para cerrar</p>
           <p className="mono shrink-0 text-dim md:hidden">Desliza para ver más</p>

@@ -8,7 +8,7 @@
   --color-pearl: #f4f4f2;
   --color-lime: #c5ff49;
   --color-mute: #9a9da4;
-  --color-dim: #6c7078;
+  --color-dim: #80848c;
   --color-line: rgb(244 244 242 / 0.12);
   --color-line-strong: rgb(244 244 242 / 0.28);
   --color-line-dark: rgb(8 9 11 / 0.14);
@@ -54,9 +54,12 @@
 /* Detalle editorial en monoespaciada */
 @utility mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 0.6875rem;
+  }
 }
 
 @utility container-x {
